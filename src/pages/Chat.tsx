@@ -313,7 +313,11 @@ export default function ChatPage() {
     return (
       <section className="page">
         <div className="locked-panel">
-          <div className="hero-spotlight">✦</div>
+          <div className="hero-spotlight" aria-hidden="true">
+            <span className="hero-spotlight__ring hero-spotlight__ring--orange" />
+            <span className="hero-spotlight__ring hero-spotlight__ring--light" />
+            <span className="hero-spotlight__spark" />
+          </div>
           <div className="section__eyebrow">Chat lokal</div>
           <h1 className="section__title">
             Masuk dulu untuk memakai asisten Beasiswa88.

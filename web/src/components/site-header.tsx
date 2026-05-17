@@ -11,8 +11,15 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell site-header__inner">
         <Link href="/" className="brand-mark" aria-label="Beasiswa88 home">
-          <span className="brand-mark__badge">88</span>
-          <span className="brand-mark__text">Beasiswa88</span>
+          <span className="brand-mark__symbol" aria-hidden="true">
+            <span className="brand-mark__symbol-ring brand-mark__symbol-ring--orange" />
+            <span className="brand-mark__symbol-ring brand-mark__symbol-ring--light" />
+            <span className="brand-mark__symbol-spark" />
+          </span>
+          <span className="brand-mark__meta">
+            <span className="brand-mark__text">Beasiswa88</span>
+            <span className="brand-mark__subtext">Web companion</span>
+          </span>
         </Link>
 
         <nav className="site-nav" aria-label="Primary">

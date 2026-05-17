@@ -68,16 +68,27 @@ export default function Navbar() {
     <>
       <header className="topbar">
         <div className="topbar__inner">
-          <div className="brand">
-            <span className="brand__title">Beasiswa88</span>
-            <span className="brand__subtitle">
-              Teman beasiswa untuk pelajar dan mahasiswa Indonesia
+          <div className="brand brand--app">
+            <span className="brand__symbol" aria-hidden="true">
+              <span className="brand__symbol-ring brand__symbol-ring--orange" />
+              <span className="brand__symbol-ring brand__symbol-ring--light" />
+              <span className="brand__symbol-spark" />
             </span>
+
+            <div className="brand__meta">
+              <span className="brand__title">Beasiswa88</span>
+              <span className="brand__subtitle">
+                Native app · AI privat di perangkat
+              </span>
+            </div>
           </div>
 
           <div className="topbar__meta">
-            <span className="status-dot" />
-            <span>{loggedIn && user ? user.email : "Mode tamu"}</span>
+            <div className="topbar__status">
+              <span className="status-dot" />
+              <span>{loggedIn && user ? user.email : "Mode tamu"}</span>
+            </div>
+
             <button
               type="button"
               className="button-quiet"

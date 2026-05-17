@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   checklist,
@@ -14,6 +15,10 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="shell hero-grid">
           <div className="hero-copy">
+            <div className="hero-preamble">
+              <span className="hero-preamble__item">Web companion</span>
+              <span className="hero-preamble__item">Native app untuk AI privat</span>
+            </div>
             <div className="eyebrow">Beasiswa88 untuk Indonesia</div>
             <h1 className="hero-title">
               Cari jalur beasiswa yang masuk akal, lalu siapkan aplikasimu
@@ -47,16 +52,42 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+
+            <p className="hero-caption">
+              Mulai di web untuk struktur dan arah. Lanjut ke app native saat
+              kamu butuh writing help yang lebih privat.
+            </p>
           </div>
 
           <div className="hero-panel">
-            <div className="hero-panel__card">
-              <p className="hero-panel__eyebrow">Cara kerja</p>
-              <ol className="hero-panel__steps">
-                <li>Pilih satu target beasiswa yang realistis.</li>
-                <li>Rapikan CV, essay, dan dokumen utama.</li>
-                <li>Pakai AI privat di aplikasi native saat mentok.</li>
-              </ol>
+            <div className="hero-panel__card hero-panel__card--visual">
+              <div className="hero-panel__visual" aria-hidden="true">
+                <span className="hero-panel__orbit hero-panel__orbit--outer" />
+                <span className="hero-panel__orbit hero-panel__orbit--inner" />
+                <span className="hero-panel__ring hero-panel__ring--orange" />
+                <span className="hero-panel__ring hero-panel__ring--light" />
+                <span className="hero-panel__spark" />
+                <div className="hero-panel__visual-badge">App icon system</div>
+                <div className="hero-panel__icon-frame">
+                  <Image
+                    src="/app-icon.jpg"
+                    alt=""
+                    width={232}
+                    height={232}
+                    priority
+                    className="hero-panel__icon"
+                  />
+                </div>
+              </div>
+
+              <div className="hero-panel__content">
+                <p className="hero-panel__eyebrow">Cara kerja</p>
+                <ol className="hero-panel__steps">
+                  <li>Pilih satu target beasiswa yang realistis.</li>
+                  <li>Rapikan CV, essay, dan dokumen utama.</li>
+                  <li>Pakai AI privat di aplikasi native saat mentok.</li>
+                </ol>
+              </div>
             </div>
 
             <div className="hero-panel__note">
@@ -86,8 +117,11 @@ export default function HomePage() {
           </div>
 
           <div className="card-grid card-grid--two">
-            {scholarshipTracks.map((track) => (
-              <article key={track.title} className="content-card">
+            {scholarshipTracks.map((track, index) => (
+              <article key={track.title} className="content-card content-card--track">
+                <span className="content-card__index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{track.title}</h3>
                 <p>{track.summary}</p>
                 <p className="muted-copy">{track.whenToUse}</p>
@@ -117,6 +151,7 @@ export default function HomePage() {
 
           <div className="split-grid">
             <div className="content-card content-card--list">
+              <p className="content-card__eyebrow">Checklist dokumen</p>
               <ul className="stack-list">
                 {checklist.map((item) => (
                   <li key={item.title}>
@@ -155,8 +190,11 @@ export default function HomePage() {
           </div>
 
           <div className="card-grid card-grid--four">
-            {features.map((feature) => (
-              <article key={feature.title} className="content-card">
+            {features.map((feature, index) => (
+              <article key={feature.title} className="content-card content-card--feature">
+                <span className="feature-pill">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{feature.title}</h3>
                 <p>{feature.detail}</p>
               </article>
@@ -167,7 +205,7 @@ export default function HomePage() {
 
       <section className="section-block section-block--accent">
         <div className="shell callout-grid">
-          <div>
+          <div className="callout-copy">
             <div className="eyebrow eyebrow--light">AI privat</div>
             <h2>
               Butuh bantuan essay atau interview? Di situlah aplikasi native
@@ -217,11 +255,14 @@ export default function HomePage() {
           </div>
 
           <div className="faq-grid">
-            {faqs.map((item) => (
+            {faqs.map((item, index) => (
               <article
                 key={item.question}
                 className="content-card content-card--faq"
               >
+                <span className="faq-card__marker">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{item.question}</h3>
                 <p>{item.answer}</p>
               </article>
@@ -231,27 +272,29 @@ export default function HomePage() {
       </section>
 
       <section className="section-block section-block--closing">
-        <div className="shell closing-card">
-          <div>
-            <div className="eyebrow">Langkah berikutnya</div>
-            <h2>Mulai dari target yang paling mungkin. Itu sudah cukup bagus.</h2>
-            <p>
-              Tidak perlu menyelesaikan semua hal hari ini. Cukup satu target,
-              satu checklist, satu draft yang lebih baik daripada kemarin.
-            </p>
-          </div>
-          <div className="closing-actions">
-            <a
-              href="https://www.facebook.com/beasiswa88"
-              target="_blank"
-              rel="noreferrer"
-              className="button button--primary"
-            >
-              Ikuti update komunitas
-            </a>
-            <Link href="/privacy" className="button button--secondary">
-              Privacy policy
-            </Link>
+        <div className="shell">
+          <div className="closing-card">
+            <div>
+              <div className="eyebrow">Langkah berikutnya</div>
+              <h2>Mulai dari target yang paling mungkin. Itu sudah cukup bagus.</h2>
+              <p>
+                Tidak perlu menyelesaikan semua hal hari ini. Cukup satu target,
+                satu checklist, satu draft yang lebih baik daripada kemarin.
+              </p>
+            </div>
+            <div className="closing-actions">
+              <a
+                href="https://www.facebook.com/beasiswa88"
+                target="_blank"
+                rel="noreferrer"
+                className="button button--primary"
+              >
+                Ikuti update komunitas
+              </a>
+              <Link href="/privacy" className="button button--secondary">
+                Privacy policy
+              </Link>
+            </div>
           </div>
         </div>
       </section>
