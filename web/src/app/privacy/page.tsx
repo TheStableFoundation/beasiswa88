@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Privacy",
-  description: "Privacy policy for Beasiswa88 web companion.",
+  description: "Privacy untuk website Beasiswa88.",
 };
 
 export default function PrivacyPage() {
@@ -11,16 +11,15 @@ export default function PrivacyPage() {
           <div className="eyebrow">Privacy</div>
           <h1>Privacy policy</h1>
           <p>
-            Beasiswa88 web companion is designed to stay simple. This page
-            explains what is collected on the website and what stays outside it.
+            Singkatnya: web ini dipakai buat baca panduan dan buka link
+            Beasiswa88.
           </p>
         </div>
 
         <aside className="privacy-summary">
           <p className="content-card__eyebrow">Ringkasan</p>
           <p className="privacy-summary__copy">
-            Halaman ini mencakup website usage, personal information, AI and
-            private writing help, external links, dan contact.
+            Kami tidak minta essay, CV, atau dokumen pribadimu di web.
           </p>
         </aside>
 
@@ -30,11 +29,8 @@ export default function PrivacyPage() {
             <div>
               <h2>1. Website usage</h2>
               <p>
-                The public website is mainly informational. It shows scholarship
-                guidance, feature explanations, and links to the Beasiswa88
-                community. If standard server logs exist, they may include basic
-                technical data such as IP address, browser type, and request
-                time.
+                Website ini mainly buat panduan dan link ke komunitas Beasiswa88.
+                Server log standar bisa menyimpan IP, browser, dan waktu akses.
               </p>
             </div>
           </article>
@@ -44,11 +40,9 @@ export default function PrivacyPage() {
             <div>
               <h2>2. Personal information</h2>
               <p>
-                This web companion does not ask you to upload essays, CVs, or
-                private scholarship documents. If you contact Beasiswa88
-                directly by email or social media, the information you choose to
-                send is the information that may be seen by the team handling
-                the message.
+                Web ini tidak meminta essay, CV, atau dokumen beasiswa. Kalau
+                kamu kirim email atau DM, kami hanya melihat info yang kamu
+                kirim.
               </p>
             </div>
           </article>
@@ -58,11 +52,8 @@ export default function PrivacyPage() {
             <div>
               <h2>3. AI and private writing help</h2>
               <p>
-                The private AI experience described in Beasiswa88 belongs to the
-                native app direction, where the model is intended to run
-                on-device. That means your scholarship drafting workflow can
-                stay closer to your own device instead of being sent to a remote
-                server.
+                Fitur AI privat ada di app native Beasiswa88. Tujuannya supaya
+                proses nulis tetap dekat dengan perangkatmu.
               </p>
             </div>
           </article>
@@ -72,9 +63,8 @@ export default function PrivacyPage() {
             <div>
               <h2>4. External links</h2>
               <p>
-                This website links to external services such as Facebook. Once
-                you open those services, their own privacy terms and data
-                practices apply.
+                Kalau kamu buka Facebook atau layanan lain, aturan privasi mereka
+                yang berlaku.
               </p>
             </div>
           </article>
@@ -84,7 +74,7 @@ export default function PrivacyPage() {
             <div>
               <h2>5. Contact</h2>
               <p>
-                For questions about privacy, reach out at{" "}
+                Ada pertanyaan? Email ke {" "}
                 <a className="inline-link" href="mailto:hello@beasiswa88.5mb.app">
                   hello@beasiswa88.5mb.app
                 </a>

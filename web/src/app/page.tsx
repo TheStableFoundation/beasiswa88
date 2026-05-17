@@ -25,9 +25,8 @@ export default function HomePage() {
               pelan-pelan.
             </h1>
             <p className="hero-description">
-              Beasiswa88 membantu pelajar dan mahasiswa Indonesia menyusun
-              langkah, merapikan dokumen, dan bekerja dengan ritme yang lebih
-              tenang. Tidak penuh distraksi. Tidak terasa seperti dikejar-kejar.
+              Beasiswa88 bantu kamu pilih jalur, rapikan dokumen, lalu mulai
+              tanpa panik.
             </p>
 
             <div className="hero-actions">
@@ -54,8 +53,7 @@ export default function HomePage() {
             </div>
 
             <p className="hero-caption">
-              Mulai di web untuk struktur dan arah. Lanjut ke app native saat
-              kamu butuh writing help yang lebih privat.
+              Mulai di web. Lanjut ke app kalau kamu butuh AI privat.
             </p>
           </div>
 
@@ -81,11 +79,11 @@ export default function HomePage() {
               </div>
 
               <div className="hero-panel__content">
-                <p className="hero-panel__eyebrow">Cara kerja</p>
+                <p className="hero-panel__eyebrow">Cara pakai</p>
                 <ol className="hero-panel__steps">
-                  <li>Pilih satu target beasiswa yang realistis.</li>
-                  <li>Rapikan CV, essay, dan dokumen utama.</li>
-                  <li>Pakai AI privat di aplikasi native saat mentok.</li>
+                  <li>Pilih target yang realistis.</li>
+                  <li>Rapikan CV, essay, dan dokumen inti.</li>
+                  <li>Buka app saat kamu butuh bantuan menulis.</li>
                 </ol>
               </div>
             </div>
@@ -93,8 +91,8 @@ export default function HomePage() {
             <div className="hero-panel__note">
               <strong>Catatan kecil.</strong>
               <p>
-                Web ini dibuat sebagai companion yang ringan. Untuk pengalaman
-                AI privat, arahnya memang ke aplikasi native Beasiswa88.
+                Web ini buat arah awal. Kalau kamu butuh AI privat, pakainya di
+                app native Beasiswa88.
               </p>
               <Link href="/privacy" className="inline-link">
                 Lihat privacy policy
@@ -108,11 +106,9 @@ export default function HomePage() {
         <div className="shell section-shell">
           <div className="section-heading">
             <div className="eyebrow">Peta awal</div>
-            <h2>Mulai dari jalur, bukan dari panik.</h2>
+            <h2>Mulai dari jalur yang masuk akal.</h2>
             <p>
-              Banyak pendaftar lelah duluan karena semuanya terasa mendesak.
-              Mulai dari kategori yang paling cocok, lalu kerjakan yang paling
-              dekat ke tangan.
+              Jangan buka semua peluang sekaligus. Pilih dulu yang paling cocok.
             </p>
           </div>
 
@@ -142,10 +138,10 @@ export default function HomePage() {
         <div className="shell section-shell">
           <div className="section-heading">
             <div className="eyebrow">Checklist dokumen</div>
-            <h2>Empat hal yang paling sering bikin submit mepet.</h2>
+            <h2>Empat hal yang sering bikin mepet.</h2>
             <p>
-              Beasiswa jarang gagal karena satu hal besar saja. Biasanya karena
-              detail-detail kecil yang baru dibereskan di akhir.
+              Biasanya bukan karena satu masalah besar. Biasanya karena hal kecil
+              yang telat dirapikan.
             </p>
           </div>
 
@@ -181,11 +177,9 @@ export default function HomePage() {
         <div className="shell section-shell">
           <div className="section-heading">
             <div className="eyebrow">Kenapa Beasiswa88</div>
-            <h2>Karena persiapan yang baik seharusnya terasa lebih manusiawi.</h2>
+            <h2>Karena persiapan beasiswa sudah cukup bikin capek.</h2>
             <p>
-              Beasiswa88 bukan portal yang berisik. Ia lebih dekat ke meja kerja
-              yang rapi: cukup jelas untuk dipakai, cukup tenang untuk membantu
-              kamu berpikir.
+              Beasiswa88 bukan portal ramai. Ini lebih mirip meja kerja yang rapi.
             </p>
           </div>
 
@@ -207,37 +201,26 @@ export default function HomePage() {
         <div className="shell callout-grid">
           <div className="callout-copy">
             <div className="eyebrow eyebrow--light">AI privat</div>
-            <h2>
-              Butuh bantuan essay atau interview? Di situlah aplikasi native
-              masuk.
-            </h2>
+            <h2>Butuh bantuan essay atau interview? Buka app-nya.</h2>
             <p>
-              Web companion ini fokus pada struktur dan arahan. Untuk percakapan
-              yang lebih personal, brainstorming, dan latihan jawaban,
-              Beasiswa88 juga punya arah ke AI privat yang berjalan langsung di
-              perangkat.
+              Web ini buat struktur dan arah. Kalau kamu mau brainstorming atau
+              latihan jawaban, lanjut ke app native.
             </p>
           </div>
           <div className="callout-card">
-            <p className="callout-card__label">
-              Contoh bantuan yang biasanya dicari
-            </p>
+            <p className="callout-card__label">Biasanya dipakai buat ini</p>
             <ul className="stack-list stack-list--compact">
               <li>
                 <strong>Outline essay</strong>
-                <span>Biar tidak menatap halaman kosong terlalu lama.</span>
+                <span>Biar kamu tidak lama menatap halaman kosong.</span>
               </li>
               <li>
                 <strong>Latihan interview</strong>
-                <span>
-                  Supaya jawabanmu terdengar lebih jujur dan terstruktur.
-                </span>
+                <span>Biar jawabanmu lebih jujur dan rapi.</span>
               </li>
               <li>
                 <strong>Rapikan CV</strong>
-                <span>
-                  Fokus pada hasil dan dampak, bukan sekadar daftar aktivitas.
-                </span>
+                <span>Biar isi CV terasa jelas, bukan sekadar ramai.</span>
               </li>
             </ul>
           </div>
@@ -248,10 +231,8 @@ export default function HomePage() {
         <div className="shell section-shell">
           <div className="section-heading">
             <div className="eyebrow">FAQ</div>
-            <h2>Pertanyaan yang biasanya muncul di awal.</h2>
-            <p>
-              Beberapa hal memang lebih enak dijelaskan dengan jujur dari awal.
-            </p>
+            <h2>Pertanyaan yang biasanya muncul duluan.</h2>
+            <p>Jawaban singkat, biar kamu cepat jalan.</p>
           </div>
 
           <div className="faq-grid">
@@ -276,10 +257,10 @@ export default function HomePage() {
           <div className="closing-card">
             <div>
               <div className="eyebrow">Langkah berikutnya</div>
-              <h2>Mulai dari target yang paling mungkin. Itu sudah cukup bagus.</h2>
+              <h2>Mulai dari target yang paling mungkin.</h2>
               <p>
-                Tidak perlu menyelesaikan semua hal hari ini. Cukup satu target,
-                satu checklist, satu draft yang lebih baik daripada kemarin.
+                Tidak harus selesai hari ini. Satu target, satu checklist, satu
+                draft yang lebih baik sudah bagus.
               </p>
             </div>
             <div className="closing-actions">

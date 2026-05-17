@@ -18,7 +18,7 @@ export function SiteHeader() {
           </span>
           <span className="brand-mark__meta">
             <span className="brand-mark__text">Beasiswa88</span>
-            <span className="brand-mark__subtext">Web companion</span>
+            <span className="brand-mark__subtext">Mulai di web</span>
           </span>
         </Link>
 

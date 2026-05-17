@@ -14,7 +14,7 @@ export function SiteFooter() {
           <div>
             <p className="site-footer__brand">Beasiswa88</p>
             <p className="site-footer__copy">
-              Scholarship prep that feels calmer, clearer, and more human.
+              Biar persiapan beasiswa terasa lebih tenang.
             </p>
           </div>
         </div>

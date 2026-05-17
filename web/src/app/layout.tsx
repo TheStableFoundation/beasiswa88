@@ -10,14 +10,14 @@ export const metadata: Metadata = {
     template: "%s · Beasiswa88",
   },
   description:
-    "Beasiswa88 helps Indonesian students prepare scholarship essays, documents, and next steps with a calmer, clearer workflow.",
+    "Beasiswa88 bantu kamu pilih jalur beasiswa, rapikan dokumen, dan mulai tanpa panik.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Beasiswa88",
     description:
-      "Scholarship prep that feels calmer, clearer, and more human.",
+      "Pilih jalur beasiswa, rapikan dokumen, lalu lanjut pelan-pelan.",
     url: "https://beasiswa88.5mb.app",
     siteName: "Beasiswa88",
     locale: "id_ID",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Beasiswa88",
     description:
-      "Scholarship prep that feels calmer, clearer, and more human.",
+      "Pilih jalur beasiswa, rapikan dokumen, lalu lanjut pelan-pelan.",
     images: ["/app-icon.jpg"],
   },
   icons: {
