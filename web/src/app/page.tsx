@@ -33,6 +33,9 @@ export default function HomePage() {
               <a href="#jalur" className="button button--primary">
                 Lihat jalur beasiswa
               </a>
+              <Link href="/account" className="button button--secondary">
+                Masuk atau daftar
+              </Link>
               <a
                 href="https://www.facebook.com/beasiswa88"
                 target="_blank"

@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const navItems = [
-  { href: "#jalur", label: "Jalur" },
-  { href: "#checklist", label: "Checklist" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#jalur", label: "Jalur" },
+  { href: "/#checklist", label: "Checklist" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteHeader() {
@@ -24,10 +24,13 @@ export function SiteHeader() {
 
         <nav className="site-nav" aria-label="Primary">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="site-nav__link">
+            <Link key={item.href} href={item.href} className="site-nav__link">
               {item.label}
-            </a>
+            </Link>
           ))}
+          <Link href="/account" className="site-nav__link">
+            Account
+          </Link>
           <Link href="/privacy-policy" className="site-nav__link">
             Privacy policy
           </Link>

@@ -880,6 +880,123 @@ main {
   margin: 0;
 }
 
+.account-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.auth-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-card h1,
+.auth-card h2 {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.auth-card h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.auth-card h2 {
+  font-size: 1.35rem;
+}
+
+.auth-card p {
+  margin: 0;
+}
+
+.auth-card--wide {
+  min-height: 100%;
+}
+
+.auth-notice {
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-soft);
+}
+
+.auth-notice--success {
+  border-color: rgba(255, 106, 42, 0.18);
+  background: rgba(255, 106, 42, 0.08);
+  color: #ffd2c0;
+}
+
+.auth-notice--error {
+  border-color: rgba(255, 144, 121, 0.18);
+  background: rgba(255, 144, 121, 0.08);
+  color: #ffd2c0;
+}
+
+.auth-segment,
+.auth-form,
+.auth-debug-block,
+.account-meta-grid,
+.account-badge-row {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.auth-segment {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.auth-field {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font: inherit;
+}
+
+.auth-input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-input:focus {
+  outline: 2px solid rgba(255, 106, 42, 0.18);
+  outline-offset: 0;
+  border-color: rgba(255, 106, 42, 0.3);
+}
+
+.auth-submit {
+  width: 100%;
+}
+
+.account-meta-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.account-meta-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.account-meta-card strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
 .site-footer {
   position: relative;
   z-index: 1;
@@ -991,6 +1108,11 @@ button:focus-visible {
     align-items: start;
   }
 
+  .account-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+    align-items: start;
+  }
+
   .content-card--privacy {
     grid-column: 1 / -1;
   }
@@ -1064,6 +1186,11 @@ button:focus-visible {
   .button,
   .closing-actions > * {
     width: 100%;
+  }
+
+  .auth-segment,
+  .account-meta-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero-panel__visual {

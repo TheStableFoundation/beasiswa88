@@ -20,6 +20,7 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__links">
+          <Link href="/account">Account</Link>
           <Link href="/privacy-policy">Privacy policy</Link>
           <Link href="/terms-of-user">Terms of user</Link>
           <Link href="/contact">Contact</Link>
