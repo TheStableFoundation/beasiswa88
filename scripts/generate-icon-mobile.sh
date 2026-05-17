@@ -3,7 +3,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ICON_SOURCE="${REPO_ROOT}/src-tauri/icons/icon.svg"
+ICON_SOURCE="${REPO_ROOT}/assets/app-icon.jpg"
 
 [[ -f "$ICON_SOURCE" ]] || {
   echo "Icon source not found: $ICON_SOURCE" >&2

@@ -64,12 +64,21 @@ do_upload() {
   [[ -n "$ASC_API_KEY" ]] || fail "ASC_API_KEY is not set."
   [[ -n "$ASC_ISSUER_ID" ]] || fail "ASC_ISSUER_ID is not set."
 
-  xcrun altool \
+  set +e
+  UPLOAD_OUTPUT=$(xcrun altool \
     --upload-app \
     --type macos \
     --file "${PKG_PATH}" \
     --apiKey "${ASC_API_KEY}" \
-    --apiIssuer "${ASC_ISSUER_ID}"
+    --apiIssuer "${ASC_ISSUER_ID}" 2>&1)
+  UPLOAD_STATUS=$?
+  set -e
+
+  echo "$UPLOAD_OUTPUT"
+
+  if [[ $UPLOAD_STATUS -ne 0 ]] || echo "$UPLOAD_OUTPUT" | grep -Eq "UPLOAD FAILED|Validation failed|ERROR:"; then
+    fail "Upload failed. See altool output above."
+  fi
 
   ok "Uploaded to App Store Connect"
 }
