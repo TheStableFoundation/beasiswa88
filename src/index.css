@@ -49,7 +49,14 @@ html,
 body,
 #root {
     min-height: 100%;
+    height: 100%;
     margin: 0;
+}
+
+html,
+body {
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
 html {
@@ -59,6 +66,8 @@ html {
 
 body {
     color: var(--text);
+    overflow: hidden;
+    touch-action: manipulation;
     background:
         radial-gradient(
             circle at top left,
@@ -139,6 +148,10 @@ a,
     will-change: transform;
 }
 
+#root {
+    overflow: hidden;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -151,18 +164,30 @@ a {
 
 .app-shell {
     min-height: 100vh;
+    height: 100dvh;
     position: relative;
     isolation: isolate;
-    overflow: clip;
+    overflow: hidden;
 }
 
 .page-container {
     position: relative;
     z-index: 1;
     width: min(1120px, calc(100% - 1.25rem));
+    height: 100dvh;
     margin: 0 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     padding: calc(6.35rem + env(safe-area-inset-top)) 0
         calc(7.4rem + env(safe-area-inset-bottom));
+}
+
+.page-container::-webkit-scrollbar {
+    width: 0;
+    height: 0;
 }
 
 .topbar {
@@ -171,6 +196,7 @@ a {
     z-index: 40;
     padding-top: env(safe-area-inset-top);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     background: rgba(5, 11, 22, 0.72);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -310,6 +336,7 @@ a {
     background: rgba(5, 11, 22, 0.82);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
 .tabbar__inner {
@@ -582,6 +609,16 @@ a {
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid rgba(255, 255, 255, 0.07);
     color: var(--text-soft);
+}
+
+.button-quiet--icon {
+    gap: 0.6rem;
+}
+
+.button-quiet__icon {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
 }
 
 .button-danger {
@@ -926,6 +963,8 @@ a {
     min-height: 24rem;
     max-height: 52vh;
     overflow: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
     display: grid;
     gap: 0.95rem;
     padding-right: 0.18rem;
@@ -1117,6 +1156,46 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
+body.platform-ios {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+}
+
+body.platform-ios .page-container {
+    overscroll-behavior-y: none;
+    scroll-padding-top: calc(6.35rem + env(safe-area-inset-top));
+}
+
+body.platform-ios .topbar,
+body.platform-ios .tabbar {
+    transform: translateZ(0);
+}
+
+body.platform-ios .button,
+body.platform-ios .button-secondary,
+body.platform-ios .button-quiet,
+body.platform-ios .tabbar__link {
+    touch-action: manipulation;
+}
+
+body.platform-ios .button-quiet--icon {
+    width: 2.85rem;
+    padding-inline: 0;
+    justify-content: center;
+    border-radius: 1.1rem;
+}
+
+body.platform-ios .button-quiet__label {
+    display: none;
+}
+
+body.platform-ios input,
+body.platform-ios textarea,
+body.platform-ios select {
+    font-size: 16px;
+}
+
 @keyframes ambient-drift {
     0%,
     100% {
@@ -1195,6 +1274,18 @@ textarea:focus-visible {
         justify-content: space-between;
     }
 
+    body.platform-ios .topbar__inner {
+        min-height: 4.6rem;
+        align-items: center;
+        flex-direction: row;
+    }
+
+    body.platform-ios .topbar__meta {
+        width: auto;
+        justify-content: flex-end;
+        margin-left: auto;
+    }
+
     .hero__metrics {
         grid-template-columns: 1fr;
     }
@@ -1232,6 +1323,16 @@ textarea:focus-visible {
     .button-danger,
     .icon-button {
         width: 100%;
+    }
+
+    body.platform-ios .topbar__meta {
+        width: auto;
+        justify-content: flex-end;
+    }
+
+    body.platform-ios .button-quiet--icon {
+        width: 2.85rem;
+        min-width: 2.85rem;
     }
 
     .hero,

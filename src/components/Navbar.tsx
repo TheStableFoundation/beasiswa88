@@ -91,12 +91,21 @@ export default function Navbar() {
 
             <button
               type="button"
-              className="button-quiet"
+              className="button-quiet button-quiet--icon"
               onClick={() =>
                 void openUrl("https://www.facebook.com/beasiswa88")
               }
+              aria-label="Buka Facebook Beasiswa88"
             >
-              Facebook
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="button-quiet__icon"
+              >
+                <circle cx="12" cy="12" r="7" fill="currentColor" />
+              </svg>
+              <span className="button-quiet__label">Facebook</span>
             </button>
           </div>
         </div>
