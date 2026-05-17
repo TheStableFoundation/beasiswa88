@@ -1,0 +1,16 @@
+{
+  "productName": "Beasiswa88",
+  "version": "1.0.0",
+  "identifier": "org.thestablefoundation.beasiswa88",
+  "bundle": {
+    "icon": ["icons/icon.icns"],
+    "macOS": {
+      "bundleVersion": "1.0.0",
+      "entitlements": "./Entitlements-appstore.plist",
+      "signingIdentity": "D865610A9D550A397A90E07EB476118EDC48F829",
+      "files": {
+        "embedded.provisionprofile": "/Users/setoelkahfi/Repositories/apple-certificates/SplitFire AB/tenants/Beasiswa88_MAS_Provisioning_Profile.provisionprofile"
+      }
+    }
+  }
+}
