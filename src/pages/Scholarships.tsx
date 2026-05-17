@@ -11,11 +11,9 @@ export default function ScholarshipsPage() {
     <section className="page">
       <div className="card section section--intro">
         <div className="section__eyebrow">Peta awal</div>
-        <h1 className="section__title">Mulai dari jalur, bukan dari panik.</h1>
+        <h1 className="section__title">Mulai dari jalur yang masuk akal.</h1>
         <p className="section__copy">
-          Banyak mahasiswa capek duluan karena semuanya terasa mendesak.
-          Halaman ini sengaja simpel: pilih arah, cek dokumen, lalu jalan
-          sedikit demi sedikit.
+          Jangan buka semua peluang sekaligus. Pilih arah dulu, lalu jalan pelan.
         </p>
       </div>
 
@@ -39,7 +37,7 @@ export default function ScholarshipsPage() {
 
       <section className="card section section--framed">
         <div className="section__eyebrow">Checklist dokumen</div>
-        <h2 className="section__title">Empat hal yang sering bikin submit mepet</h2>
+        <h2 className="section__title">Empat hal yang sering bikin mepet</h2>
         <ul className="list">
           {documentChecklist.map((item) => (
             <li key={item.title} className="list-item">
@@ -65,9 +63,7 @@ export default function ScholarshipsPage() {
 
       <section className="card section card--accent">
         <div className="section__eyebrow">Langkah berikutnya</div>
-        <h2 className="section__title">
-          Kalau kamu butuh dorongan kecil, lanjut dari sini.
-        </h2>
+        <h2 className="section__title">Kalau butuh dorongan kecil, mulai dari sini.</h2>
         <div className="row-actions">
           <Link to="/chat" className="button">
             Tanya AI soal essay
@@ -77,7 +73,7 @@ export default function ScholarshipsPage() {
             className="button-secondary"
             onClick={() => void openUrl("https://www.facebook.com/beasiswa88")}
           >
-            Buka update Facebook
+            Buka Facebook
           </button>
         </div>
       </section>

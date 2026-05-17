@@ -28,8 +28,8 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
-          <Link href="/privacy" className="site-nav__link">
-            Privacy
+          <Link href="/privacy-policy" className="site-nav__link">
+            Privacy policy
           </Link>
           <a
             href="https://www.facebook.com/beasiswa88"

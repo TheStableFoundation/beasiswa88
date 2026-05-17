@@ -20,7 +20,9 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__links">
-          <Link href="/privacy">Privacy</Link>
+          <Link href="/privacy-policy">Privacy policy</Link>
+          <Link href="/terms-of-user">Terms of user</Link>
+          <Link href="/contact">Contact</Link>
           <a
             href="https://www.facebook.com/beasiswa88"
             target="_blank"
@@ -28,7 +30,6 @@ export function SiteFooter() {
           >
             Facebook
           </a>
-          <a href="mailto:hello@beasiswa88.5mb.app">hello@beasiswa88.5mb.app</a>
         </div>
       </div>
     </footer>

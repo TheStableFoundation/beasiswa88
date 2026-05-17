@@ -94,7 +94,7 @@ export default function HomePage() {
                 Web ini buat arah awal. Kalau kamu butuh AI privat, pakainya di
                 app native Beasiswa88.
               </p>
-              <Link href="/privacy" className="inline-link">
+              <Link href="/privacy-policy" className="inline-link">
                 Lihat privacy policy
               </Link>
             </div>
@@ -272,7 +272,7 @@ export default function HomePage() {
               >
                 Ikuti update komunitas
               </a>
-              <Link href="/privacy" className="button button--secondary">
+              <Link href="/privacy-policy" className="button button--secondary">
                 Privacy policy
               </Link>
             </div>

@@ -11,25 +11,25 @@ export default function HomePage() {
         <div className="hero__grid">
           <div className="hero__content">
             <div className="hero__preamble">
-              <span className="hero__preamble-item">Native app</span>
-              <span className="hero__preamble-item">AI privat di perangkat</span>
-              <span className="hero__preamble-item">Untuk Indonesia</span>
+              <span className="hero__preamble-item">App native</span>
+              <span className="hero__preamble-item">AI privat</span>
+              <span className="hero__preamble-item">Indonesia</span>
             </div>
             <div className="hero__eyebrow">Beasiswa88 untuk Indonesia</div>
             <h1 className="hero__title">
-              Cari jalur beasiswa yang masuk akal, lalu siapkan aplikasi kamu
+              Cari jalur beasiswa yang masuk akal, lalu siapkan aplikasimu
               pelan-pelan.
             </h1>
             <p className="hero__copy">
               {loggedIn && user
-                ? `Halo ${user.email}. Mulai dari jalur beasiswa, rapikan dokumen, lalu pakai chat AI lokal untuk latihan essay dan interview.`
-                : "Aplikasi ini dibuat untuk bantu kamu memetakan peluang, menata dokumen, dan latihan dengan chat AI yang berjalan langsung di perangkat."}
+                ? `Halo ${user.email}. Pilih jalur dulu, rapikan dokumen, lalu pakai chat AI buat essay dan interview.`
+                : "Buat cari jalur, rapikan dokumen, dan latihan dengan chat AI yang jalan di perangkatmu."}
             </p>
 
             <div className="badge-row">
-              <span className="badge">On-device chat</span>
-              <span className="badge">Auth bawaan</span>
-              <span className="badge">Rapi, simpel, tidak ribet</span>
+              <span className="badge">Chat lokal</span>
+              <span className="badge">Auth simpel</span>
+              <span className="badge">Tidak ribet</span>
             </div>
 
             <div className="hero__actions">
@@ -49,8 +49,7 @@ export default function HomePage() {
             </div>
 
             <p className="hero__caption">
-              Mulai dari arah yang paling realistis. Sisanya dirapikan sedikit
-              demi sedikit.
+              Mulai dari yang paling mungkin. Itu sudah cukup.
             </p>
           </div>
 
@@ -69,15 +68,15 @@ export default function HomePage() {
             <div className="hero__metrics">
               <div className="hero__metric">
                 <strong>Privat</strong>
-                <span>Percakapan AI berjalan di perangkat kamu sendiri.</span>
+                <span>Chat jalan di perangkatmu.</span>
               </div>
               <div className="hero__metric">
-                <strong>Jernih</strong>
-                <span>Langkah persiapan dibuat sesederhana mungkin.</span>
+                <strong>Jelas</strong>
+                <span>Langkahnya dibuat sesingkat mungkin.</span>
               </div>
               <div className="hero__metric">
-                <strong>Fokus</strong>
-                <span>Ruang kerja tenang, tidak seperti portal yang berisik.</span>
+                <strong>Tenang</strong>
+                <span>Bukan portal ramai.</span>
               </div>
             </div>
           </div>
@@ -89,61 +88,52 @@ export default function HomePage() {
           <div className="card__number">01</div>
           <h2 className="card__title">Mulai dari yang paling mungkin</h2>
           <p className="card__copy">
-            Kamu tidak perlu daftar ke semua program. Pilih jalur yang paling
-            cocok dengan profil, waktu, dan dokumen yang kamu punya sekarang.
+            Tidak perlu daftar ke semua program. Pilih yang paling cocok dulu.
           </p>
         </article>
 
         <article className="card card--feature">
           <div className="card__number">02</div>
-          <h2 className="card__title">Rapikan dokumen lebih dulu</h2>
+          <h2 className="card__title">Rapikan dokumen dulu</h2>
           <p className="card__copy">
-            CV, essay, surat rekomendasi, dan bukti pendukung biasanya bikin
-            stres justru di akhir. Lebih enak dirapikan dari awal.
+            CV, essay, dan surat rekomendasi lebih enak dibereskan dari awal.
           </p>
         </article>
 
         <article className="card card--feature">
           <div className="card__number">03</div>
-          <h2 className="card__title">Latihan dengan AI lokal</h2>
+          <h2 className="card__title">Pakai AI saat mentok</h2>
           <p className="card__copy">
-            Chat Beasiswa88 bisa bantu brainstorming, merapikan jawaban, dan
-            latihan interview tanpa mengirim percakapan kamu ke server.
+            Buka chat buat brainstorming, rapikan jawaban, atau latihan interview.
           </p>
         </article>
       </div>
 
       <section className="card section section--framed">
         <div className="section__eyebrow">Cara pakai</div>
-        <h2 className="section__title">Tiga langkah yang terasa ringan</h2>
-        <p className="section__copy">
-          Ikuti ritme sederhana ini supaya proses aplikasi tetap tenang dan
-          terasa manusiawi.
-        </p>
+        <h2 className="section__title">Tiga langkah biar tidak panik</h2>
+        <p className="section__copy">Pakai ritme sederhana ini.</p>
 
         <ul className="list">
           <li className="list-item">
             <span className="list-item__bullet" />
             <div>
               <strong>Pilih kategori dulu.</strong>
-              Jangan langsung loncat ke semua peluang sekaligus. Tentukan target
-              yang realistis.
+              Jangan buka semua peluang sekaligus.
             </div>
           </li>
           <li className="list-item">
             <span className="list-item__bullet" />
             <div>
-              <strong>Simpan ritme kerja.</strong>
-              Bikin satu slot mingguan khusus untuk dokumen dan revisi. Sedikit,
-              tapi konsisten.
+              <strong>Kerjain sedikit, tapi rutin.</strong>
+              Sisihkan waktu buat dokumen dan revisi.
             </div>
           </li>
           <li className="list-item">
             <span className="list-item__bullet" />
             <div>
-              <strong>Gunakan chat saat mentok.</strong>
-              Minta bantuan untuk outline essay, simulasi interview, atau
-              checklist akhir sebelum submit.
+              <strong>Pakai chat saat mentok.</strong>
+              Minta bantuan buat outline, interview, atau cek akhir.
             </div>
           </li>
         </ul>

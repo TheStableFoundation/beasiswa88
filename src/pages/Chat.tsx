@@ -55,10 +55,10 @@ type ChatMessage = {
 const EVENT_CHAT_STATUS_CHANGED = "chat_status_changed";
 const EVENT_CHAT_REPLY = "chat_reply";
 const QUICK_PROMPTS = [
-  "Bantu saya bikin outline essay beasiswa.",
-  "Apa isi CV yang bagus untuk pendaftaran beasiswa?",
-  "Latihan pertanyaan interview beasiswa, ya.",
-  "Buat checklist dokumen sebelum submit aplikasi.",
+  "Bantu bikin outline essay.",
+  "Apa isi CV yang bagus?",
+  "Latihan interview beasiswa.",
+  "Bikin checklist sebelum submit.",
 ];
 
 function createId() {
@@ -69,7 +69,7 @@ function createWelcomeMessage(): ChatMessage {
   return {
     id: createId(),
     role: "assistant",
-    text: "Halo, saya teman belajar dari Beasiswa88. Saya bisa bantu brainstorming essay, merapikan CV, dan latihan interview. Tulis pertanyaanmu kapan saja.",
+    text: "Halo. Saya bisa bantu essay, CV, dan latihan interview. Tulis saja pertanyaanmu.",
     createdAt: Date.now(),
   };
 }
@@ -77,15 +77,15 @@ function createWelcomeMessage(): ChatMessage {
 function getStatusLabel(status: ChatStatus) {
   switch (status) {
     case "loading":
-      return "menyiapkan model";
+      return "menyiapkan";
     case "ready":
-      return "siap dipakai";
+      return "siap";
     case "generating":
-      return "sedang menjawab";
+      return "menjawab";
     case "error":
-      return "butuh perhatian";
+      return "error";
     default:
-      return "belum dimuat";
+      return "belum siap";
   }
 }
 
@@ -102,7 +102,7 @@ export default function ChatPage() {
   const [modelMemory, setModelMemory] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [helperText, setHelperText] = useState(
-    "Model AI akan diunduh saat pertama kali dipakai. Setelah itu, percakapan tetap berjalan di perangkat ini.",
+    "Model akan diunduh sekali. Setelah itu chat jalan di perangkat ini.",
   );
 
   const replyUnlistenRef = useRef<UnlistenFn | undefined>(undefined);
@@ -165,20 +165,16 @@ export default function ChatPage() {
 
           if (event.payload.status === "loading") {
             setHelperText(
-              "Sedang menyiapkan model AI di perangkat. Proses pertama bisa terasa lama karena model perlu diunduh.",
+              "Sedang siapkan model. Download pertama memang agak lama.",
             );
           }
 
           if (event.payload.status === "generating") {
-            setHelperText(
-              "AI sedang menyusun jawaban. Tenang, ini masih berjalan di perangkat kamu.",
-            );
+            setHelperText("AI lagi jawab. Masih jalan di perangkat kamu.");
           }
 
           if (event.payload.status === "ready") {
-            setHelperText(
-              "Model AI sudah siap. Kamu bisa lanjut tanya tentang essay, CV, atau simulasi interview.",
-            );
+            setHelperText("Model siap. Tanya apa saja.");
           }
 
           if (event.payload.error) {
@@ -218,7 +214,7 @@ export default function ChatPage() {
             {
               id: createId(),
               role: "assistant",
-              text: "Saya belum berhasil menjawab. Coba ulangi pertanyaanmu atau tekan tombol siapkan AI sekali lagi.",
+              text: "Saya belum bisa jawab. Coba lagi.",
               createdAt: Date.now(),
             },
           ]);
@@ -252,9 +248,7 @@ export default function ChatPage() {
     setError(null);
     setInput("");
     setIsSending(true);
-    setHelperText(
-      "Permintaan sudah dikirim. Kalau model belum siap, aplikasi akan menyiapkannya dulu.",
-    );
+    setHelperText("Pesan terkirim. Kalau model belum siap, app akan menyiapkannya.");
     setMessages((current) => [
       ...current,
       {
@@ -280,9 +274,7 @@ export default function ChatPage() {
   const handlePrepareModel = async () => {
     setError(null);
     setIsPreparingModel(true);
-    setHelperText(
-      "Kami sedang menyiapkan model AI di perangkat ini. Download pertama bisa butuh waktu tergantung koneksi.",
-    );
+    setHelperText("Sedang siapkan model. Download pertama bisa agak lama.");
 
     try {
       await invoke<string>(TAURI_CHAT_LOAD_MODEL);
@@ -319,34 +311,28 @@ export default function ChatPage() {
             <span className="hero-spotlight__spark" />
           </div>
           <div className="section__eyebrow">Chat lokal</div>
-          <h1 className="section__title">
-            Masuk dulu untuk memakai asisten Beasiswa88.
-          </h1>
+          <h1 className="section__title">Masuk dulu untuk pakai chat Beasiswa88.</h1>
           <p className="section__copy">
-            Chat ini cocok untuk brainstorming essay, simulasi interview, atau
-            merapikan checklist aplikasi. Model AI berjalan di perangkat kamu,
-            bukan di server.
+            Chat ini buat essay, interview, dan cek dokumen. Modelnya jalan di
+            perangkatmu.
           </p>
           <div className="grid grid--3">
             <article className="card">
-              <h2 className="card__title">Essay dan personal statement</h2>
+              <h2 className="card__title">Essay</h2>
               <p className="card__copy">
-                Minta outline, cek alur cerita, atau latihan menjawab pertanyaan
-                tentang motivasi studi.
+                Minta outline, cek alur, atau rapikan paragraf pembuka.
               </p>
             </article>
             <article className="card">
               <h2 className="card__title">CV dan dokumen</h2>
               <p className="card__copy">
-                Cocok saat kamu bingung isi pengalaman, pencapaian, dan cara
-                merapikan dokumen pendukung.
+                Buka chat kalau kamu bingung isi pengalaman atau bukti pendukung.
               </p>
             </article>
             <article className="card">
-              <h2 className="card__title">Privasi tetap dekat</h2>
+              <h2 className="card__title">Privat</h2>
               <p className="card__copy">
-                Setelah model terpasang, percakapan tetap diproses di perangkat.
-                Rasanya lebih tenang.
+                Setelah model terpasang, chat tetap diproses di perangkat.
               </p>
             </article>
           </div>
@@ -355,7 +341,7 @@ export default function ChatPage() {
               Masuk atau buat akun
             </Link>
             <Link to="/scholarships" className="button-secondary">
-              Lihat jalur beasiswa dulu
+              Lihat jalur beasiswa
             </Link>
           </div>
         </div>
@@ -435,14 +421,13 @@ export default function ChatPage() {
           <form className="chat-form" onSubmit={onSubmit}>
             <div className="chat-form__row">
               <label htmlFor="chat-message" className="muted">
-                Tulis pertanyaan kamu. Essay, CV, wawancara, atau strategi
-                aplikasi, semua boleh.
+                Tulis pertanyaanmu. Essay, CV, interview, atau strategi aplikasi.
               </label>
               <textarea
                 id="chat-message"
                 value={input}
                 onChange={(event) => setInput(event.currentTarget.value)}
-                placeholder="Contoh: bantu saya merapikan paragraf pembuka essay beasiswa."
+                placeholder="Contoh: bantu rapikan pembuka essay saya."
               />
             </div>
 
@@ -477,5 +462,5 @@ function extractErrorMessage(error: unknown) {
     }
   }
 
-  return "Terjadi masalah saat berkomunikasi dengan model AI.";
+  return "Ada masalah saat bicara dengan model AI.";
 }
