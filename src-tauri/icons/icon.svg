@@ -1,0 +1,35 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="96" y1="72" x2="928" y2="952" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151E36"/>
+      <stop offset="1" stop-color="#0C1327"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="332" y1="246" x2="736" y2="418" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF5A2A"/>
+      <stop offset="1" stop-color="#FF4B24"/>
+    </linearGradient>
+    <filter id="glow" x="110" y="150" width="804" height="730" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" rx="220" fill="url(#background)"/>
+
+  <g filter="url(#glow)" opacity="0.12">
+    <circle cx="512" cy="404" r="184" stroke="#FF5A2A" stroke-width="56"/>
+    <circle cx="512" cy="640" r="184" stroke="#FAF9F6" stroke-width="56"/>
+  </g>
+
+  <circle cx="512" cy="404" r="174" stroke="url(#orange)" stroke-width="44" stroke-linecap="round" stroke-dasharray="875 220" transform="rotate(-40 512 404)"/>
+  <circle cx="512" cy="404" r="124" stroke="url(#orange)" stroke-width="28" stroke-linecap="round" stroke-dasharray="610 170" transform="rotate(-36 512 404)"/>
+
+  <circle cx="512" cy="640" r="174" stroke="#F6F5F1" stroke-width="44" stroke-linecap="round" stroke-dasharray="935 160" transform="rotate(221 512 640)"/>
+  <circle cx="512" cy="640" r="124" stroke="#F6F5F1" stroke-width="28" stroke-linecap="round" stroke-dasharray="675 110" transform="rotate(222 512 640)"/>
+
+  <path d="M495 437L700 276" stroke="url(#orange)" stroke-width="34" stroke-linecap="round"/>
+
+  <path d="M588 214C596 251 619 283 652 307C685 331 719 352 754 369C727 369 699 361 674 348C687 365 705 380 729 394C700 394 672 387 646 372C619 356 598 333 586 306L576 273L588 214Z" fill="url(#orange)"/>
+  <path d="M697 255C712 244 731 239 753 242C743 248 736 257 731 268C749 266 766 270 781 279C764 284 751 293 742 307C725 305 712 299 702 290C694 282 691 267 697 255Z" fill="url(#orange)"/>
+
+  <path d="M944 944C958 940 968 930 972 916C977 930 987 940 1001 944C987 949 977 959 972 973C968 959 958 949 944 944Z" fill="#B7BAC4" opacity="0.85"/>
+</svg>
