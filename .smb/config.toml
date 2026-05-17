@@ -1,0 +1,6 @@
+name = "beasiswa88web"
+
+[project]
+id = 35
+frontend_app_id = "ed61917f-52bd-4b94-baba-681f83491fb0"
+source = "web"
