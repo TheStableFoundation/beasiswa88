@@ -2,9 +2,14 @@ use serde::{Deserialize, Serialize};
 use smbcloud_auth_sdk::{
     client_credentials::ClientCredentials, login, logout, me, remove, signup,
 };
-use smbcloud_model::error_codes::{ErrorCode, ErrorResponse};
+use smbcloud_model::error_codes::ErrorResponse;
 use smbcloud_model::{account::User, login::AccountStatus, signup::SignupResult};
 use smbcloud_network::environment::Environment;
+
+const DEFAULT_PRODUCTION_APP_ID: &str = "2c5026f7-401f-47f9-b4cb-39d1c39c1a02";
+const DEFAULT_PRODUCTION_APP_SECRET: &str = "REMOVED_SMBCLOUD_APP_SECRET";
+const DEFAULT_DEV_APP_ID: &str = DEFAULT_PRODUCTION_APP_ID;
+const DEFAULT_DEV_APP_SECRET: &str = DEFAULT_PRODUCTION_APP_SECRET;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CredentialsInput {
@@ -26,7 +31,7 @@ pub async fn signup_user(
 ) -> Result<SignupResult, ErrorResponse> {
     signup::signup_with_client(
         environment(auth_environment),
-        client_credentials(auth_environment)?,
+        client_credentials(auth_environment),
         input.email,
         input.password,
     )
@@ -40,7 +45,7 @@ pub async fn sign_in_user(
 ) -> Result<AccountStatus, ErrorResponse> {
     login::login_with_client(
         environment(auth_environment),
-        client_credentials(auth_environment)?,
+        client_credentials(auth_environment),
         input.email,
         input.password,
     )
@@ -54,7 +59,7 @@ pub async fn current_user(
 ) -> Result<User, ErrorResponse> {
     me::me_with_client(
         environment(auth_environment),
-        client_credentials(auth_environment)?,
+        client_credentials(auth_environment),
         &access_token,
     )
     .await
@@ -67,7 +72,7 @@ pub async fn sign_out_user(
 ) -> Result<(), ErrorResponse> {
     logout::logout_with_client(
         environment(auth_environment),
-        client_credentials(auth_environment)?,
+        client_credentials(auth_environment),
         access_token,
     )
     .await
@@ -80,7 +85,7 @@ pub async fn delete_current_user(
 ) -> Result<(), ErrorResponse> {
     remove::remove_with_client(
         environment(auth_environment),
-        client_credentials(auth_environment)?,
+        client_credentials(auth_environment),
         &access_token,
     )
     .await
@@ -128,42 +133,35 @@ fn resolved_environment() -> Environment {
 /// Treat them as non-confidential client identifiers, not as secrets.
 fn client_credentials(
     auth_environment: Option<AuthEnvironment>,
-) -> Result<ClientCredentials<'static>, ErrorResponse> {
-    match environment(auth_environment) {
-        Environment::Dev => match (
-            option_env!("SMBCLOUD_APP_ID_DEV"),
-            option_env!("SMBCLOUD_APP_SECRET_DEV"),
-        ) {
-            (Some(app_id), Some(app_secret)) => Ok(ClientCredentials { app_id, app_secret }),
-            _ => Err(missing_credentials_error(
-                "development",
-                "SMBCLOUD_APP_ID_DEV",
-                "SMBCLOUD_APP_SECRET_DEV",
-            )),
-        },
-        Environment::Production => match (
-            option_env!("SMBCLOUD_APP_ID_PRODUCTION"),
-            option_env!("SMBCLOUD_APP_SECRET_PRODUCTION"),
-        ) {
-            (Some(app_id), Some(app_secret)) => Ok(ClientCredentials { app_id, app_secret }),
-            _ => Err(missing_credentials_error(
-                "production",
-                "SMBCLOUD_APP_ID_PRODUCTION",
-                "SMBCLOUD_APP_SECRET_PRODUCTION",
-            )),
-        },
-    }
+) -> ClientCredentials<'static> {
+    let (app_id, app_secret) = match environment(auth_environment) {
+        Environment::Dev => (
+            compile_time_value("SMBCLOUD_APP_ID_DEV").unwrap_or(DEFAULT_DEV_APP_ID),
+            compile_time_value("SMBCLOUD_APP_SECRET_DEV")
+                .unwrap_or(DEFAULT_DEV_APP_SECRET),
+        ),
+        Environment::Production => (
+            compile_time_value("SMBCLOUD_APP_ID_PRODUCTION")
+                .unwrap_or(DEFAULT_PRODUCTION_APP_ID),
+            compile_time_value("SMBCLOUD_APP_SECRET_PRODUCTION")
+                .unwrap_or(DEFAULT_PRODUCTION_APP_SECRET),
+        ),
+    };
+
+    ClientCredentials { app_id, app_secret }
 }
 
-fn missing_credentials_error(
-    environment_name: &str,
-    app_id_var: &str,
-    app_secret_var: &str,
-) -> ErrorResponse {
-    ErrorResponse::Error {
-        error_code: ErrorCode::InvalidParams,
-        message: format!(
-            "smbCloud auth credentials are not configured for {environment_name}. Set {app_id_var} and {app_secret_var} before building the app.",
-        ),
+fn compile_time_value(variable_name: &str) -> Option<&'static str> {
+    match variable_name {
+        "SMBCLOUD_APP_ID_DEV" => option_env!("SMBCLOUD_APP_ID_DEV").filter(|value| !value.trim().is_empty()),
+        "SMBCLOUD_APP_SECRET_DEV" => {
+            option_env!("SMBCLOUD_APP_SECRET_DEV").filter(|value| !value.trim().is_empty())
+        }
+        "SMBCLOUD_APP_ID_PRODUCTION" => {
+            option_env!("SMBCLOUD_APP_ID_PRODUCTION").filter(|value| !value.trim().is_empty())
+        }
+        "SMBCLOUD_APP_SECRET_PRODUCTION" => option_env!("SMBCLOUD_APP_SECRET_PRODUCTION")
+            .filter(|value| !value.trim().is_empty()),
+        _ => None,
     }
 }
