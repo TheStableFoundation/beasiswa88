@@ -1,11 +1,11 @@
 {
   "productName": "Beasiswa88",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "identifier": "org.thestablefoundation.beasiswa88",
   "bundle": {
     "icon": ["icons/icon.icns"],
     "macOS": {
-      "bundleVersion": "0.1.0",
+      "bundleVersion": "1.0.0",
       "entitlements": "./Entitlements-appstore.plist"
     }
   }

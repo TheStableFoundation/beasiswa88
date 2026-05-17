@@ -1,7 +1,7 @@
 {
   "productName": "Beasiswa88",
   "identifier": "org.thestablefoundation.beasiswa88",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "bundle": {
     "icon": [
       "icons/icon.ico",
