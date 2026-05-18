@@ -10,15 +10,9 @@ export default function HomePage() {
       <div className="hero hero--home">
         <div className="hero__grid">
           <div className="hero__content">
-            <div className="hero__preamble">
-              <span className="hero__preamble-item">App native</span>
-              <span className="hero__preamble-item">AI privat</span>
-              <span className="hero__preamble-item">Indonesia</span>
-            </div>
-            <div className="hero__eyebrow">Beasiswa88 untuk Indonesia</div>
+            <div className="hero__eyebrow">Beasiswa untuk anak orang kaya</div>
             <h1 className="hero__title">
-              Cari jalur beasiswa yang masuk akal, lalu siapkan aplikasimu
-              pelan-pelan.
+              Dapatkan beasiswa impianmu.
             </h1>
             <p className="hero__copy">
               {loggedIn && user

@@ -77,7 +77,6 @@ export default function Navbar() {
 
             <div className="brand__meta">
               <span className="brand__title">Beasiswa88</span>
-              <span className="brand__subtitle">App native · AI privat</span>
             </div>
           </div>
 

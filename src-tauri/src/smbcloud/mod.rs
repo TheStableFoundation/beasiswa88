@@ -6,10 +6,10 @@ use smbcloud_model::error_codes::ErrorResponse;
 use smbcloud_model::{account::User, login::AccountStatus, signup::SignupResult};
 use smbcloud_network::environment::Environment;
 
+const DEFAULT_DEV_APP_ID: &str = "d2495b6c-befe-4cb4-b80a-73c36a39bbd3";
+const DEFAULT_DEV_APP_SECRET: &str = "REMOVED_SMBCLOUD_APP_SECRET";
 const DEFAULT_PRODUCTION_APP_ID: &str = "2c5026f7-401f-47f9-b4cb-39d1c39c1a02";
 const DEFAULT_PRODUCTION_APP_SECRET: &str = "REMOVED_SMBCLOUD_APP_SECRET";
-const DEFAULT_DEV_APP_ID: &str = DEFAULT_PRODUCTION_APP_ID;
-const DEFAULT_DEV_APP_SECRET: &str = DEFAULT_PRODUCTION_APP_SECRET;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CredentialsInput {
@@ -107,23 +107,21 @@ pub fn switch_smbcloud_environment(auth_environment: AuthEnvironment) {
 }
 
 fn environment(auth_environment: Option<AuthEnvironment>) -> Environment {
-    auth_environment
-        .map(|environment| match environment {
-            AuthEnvironment::Development => Environment::Dev,
-            AuthEnvironment::Production => Environment::Production,
-        })
-        .unwrap_or_else(resolved_environment)
+    match auth_environment.unwrap_or_else(default_auth_environment) {
+        AuthEnvironment::Development => Environment::Dev,
+        AuthEnvironment::Production => Environment::Production,
+    }
 }
 
-fn resolved_environment() -> Environment {
+fn default_auth_environment() -> AuthEnvironment {
     match std::env::var("SMBCLOUD_RUNTIME_ENVIRONMENT").as_deref() {
-        Ok("development") => Environment::Dev,
-        Ok("production") => Environment::Production,
+        Ok("development") => AuthEnvironment::Development,
+        Ok("production") => AuthEnvironment::Production,
         _ => {
             if cfg!(debug_assertions) {
-                Environment::Dev
+                AuthEnvironment::Development
             } else {
-                Environment::Production
+                AuthEnvironment::Production
             }
         }
     }
@@ -134,13 +132,13 @@ fn resolved_environment() -> Environment {
 fn client_credentials(
     auth_environment: Option<AuthEnvironment>,
 ) -> ClientCredentials<'static> {
-    let (app_id, app_secret) = match environment(auth_environment) {
-        Environment::Dev => (
+    let (app_id, app_secret) = match auth_environment.unwrap_or_else(default_auth_environment) {
+        AuthEnvironment::Development => (
             compile_time_value("SMBCLOUD_APP_ID_DEV").unwrap_or(DEFAULT_DEV_APP_ID),
             compile_time_value("SMBCLOUD_APP_SECRET_DEV")
                 .unwrap_or(DEFAULT_DEV_APP_SECRET),
         ),
-        Environment::Production => (
+        AuthEnvironment::Production => (
             compile_time_value("SMBCLOUD_APP_ID_PRODUCTION")
                 .unwrap_or(DEFAULT_PRODUCTION_APP_ID),
             compile_time_value("SMBCLOUD_APP_SECRET_PRODUCTION")
