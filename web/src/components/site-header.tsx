@@ -31,9 +31,6 @@ export function SiteHeader() {
           <Link href="/account" className="site-nav__link">
             Account
           </Link>
-          <Link href="/privacy-policy" className="site-nav__link">
-            Privacy policy
-          </Link>
           <a
             href="https://www.facebook.com/beasiswa88"
             target="_blank"

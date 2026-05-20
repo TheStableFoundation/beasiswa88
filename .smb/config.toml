@@ -1,6 +1,23 @@
-name = "beasiswa88web"
+name = "beasiswa88"
+description = "Beasiswa88 repo."
 
 [project]
 id = 35
+name = "beasiswa88"
+repository = "beasiswa88"
+runner = 255
+description = "Beasiswa88 monorepo."
+
+[[projects]]
+id = 35
 frontend_app_id = "ed61917f-52bd-4b94-baba-681f83491fb0"
+name = "beasiswa88web"
+repository = "beasiswa88web"
+description = "Beasiswa88 web app."
 source = "web"
+path = "apps/web/beasiswa88.5mb.app"
+runner = 0
+kind = "nextjs-ssr"
+package_manager = "pnpm"
+pm2_app = "beasiswa88-web"
+port = 3032
