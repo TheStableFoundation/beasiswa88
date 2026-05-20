@@ -58,8 +58,7 @@ export default function ProfilePage() {
         authEnvironment: smbcloudAuthEnvironment,
       });
       setInfoMessage(
-        result.message ||
-          "Akun berhasil dibuat. Cek email kamu dulu sebelum mencoba masuk.",
+        result.message || "Akun jadi. Cek email dulu sebelum masuk.",
       );
       setPassword("");
       setMode("signin");
@@ -84,14 +83,12 @@ export default function ProfilePage() {
       if (isReadyStatus(result)) {
         await onLoggedIn(result.Ready.access_token);
         setPassword("");
-        setInfoMessage("Kamu sudah masuk. Lanjutkan dari halaman chat atau beasiswa.");
+        setInfoMessage("Kamu sudah masuk.");
         return;
       }
 
       if (isIncompleteStatus(result)) {
-        setErrorMessage(
-          "Akun belum siap dipakai. Biasanya ini berarti email kamu masih perlu dikonfirmasi.",
-        );
+        setErrorMessage("Akun belum siap. Coba cek email dulu.");
         return;
       }
 
@@ -115,7 +112,7 @@ export default function ProfilePage() {
       // Local sign-out still matters even if the remote call fails.
     } finally {
       await onLoggedOut();
-      setInfoMessage("Kamu sudah keluar dari akun ini.");
+      setInfoMessage("Kamu sudah keluar.");
     }
   };
 
@@ -125,7 +122,7 @@ export default function ProfilePage() {
     }
 
     const confirmed = window.confirm(
-      "Hapus akun ini permanen? Tindakan ini tidak bisa dibatalkan.",
+      "Hapus akun ini permanen? Ini tidak bisa dibatalkan.",
     );
 
     if (!confirmed) {
@@ -142,7 +139,7 @@ export default function ProfilePage() {
         authEnvironment: smbcloudAuthEnvironment,
       });
       await onLoggedOut();
-      setInfoMessage("Akun kamu sudah dihapus dari aplikasi ini.");
+      setInfoMessage("Akun sudah dihapus.");
     } catch (error) {
       setErrorMessage(extractErrorMessage(error));
     } finally {
@@ -159,7 +156,7 @@ export default function ProfilePage() {
 
     try {
       await setSmbcloudAuthEnvironment(nextEnvironment);
-      setInfoMessage(`Lingkungan auth dipindah ke ${nextEnvironment}.`);
+      setInfoMessage(`Auth pindah ke ${nextEnvironment}.`);
       setErrorMessage(null);
       if (loggedIn) {
         await onLoggedOut();
@@ -180,13 +177,13 @@ export default function ProfilePage() {
             <div className="section__eyebrow">Akun aktif</div>
             <h1 className="section__title">{user.email}</h1>
             <p className="section__copy">
-              Sesi kamu tersimpan di perangkat ini. Kamu bisa lanjut lihat jalur beasiswa atau buka chat AI kapan saja.
+              Sesimu tersimpan di perangkat ini. Kamu bisa lanjut kapan saja.
             </p>
 
             <div className="grid grid--2">
               <article className="card">
                 <h2 className="card__title">Status akun</h2>
-                <p className="card__copy">Masuk dengan email dan password via smbCloud Auth.</p>
+                <p className="card__copy">Masuk dengan email dan password.</p>
               </article>
               <article className="card">
                 <h2 className="card__title">Lingkungan aktif</h2>
@@ -197,7 +194,7 @@ export default function ProfilePage() {
 
           <aside className="profile-panel section">
             <div className="section__eyebrow">Tindakan</div>
-            <h2 className="section__title">Kelola sesi kamu</h2>
+            <h2 className="section__title">Kelola sesi</h2>
             <div className="row-actions">
               <button type="button" className="button" onClick={handleLogout}>
                 Keluar
@@ -215,7 +212,7 @@ export default function ProfilePage() {
             {isDebugBuild ? (
               <div className="section">
                 <p className="muted">
-                  Mode debug aktif. Kamu bisa pindah antara development dan production untuk auth serta telemetry.
+                  Build debug bisa pindah antara development dan production.
                 </p>
                 <div className="segment">
                   {(["development", "production"] as const).map((environment) => (
@@ -241,9 +238,9 @@ export default function ProfilePage() {
         <div className="auth-layout">
           <article className="auth-panel section">
             <div className="section__eyebrow">Masuk atau daftar</div>
-            <h1 className="section__title">Simpan progres kamu di Beasiswa88.</h1>
+            <h1 className="section__title">Simpan progresmu di Beasiswa88.</h1>
             <p className="section__copy">
-              Auth di sini sederhana saja: email dan password. Setelah masuk, kamu bisa pakai chat AI dan simpan sesi di perangkat ini.
+              Cukup email dan password. Setelah masuk, kamu bisa pakai chat AI.
             </p>
 
             <div className="segment">
@@ -290,7 +287,7 @@ export default function ProfilePage() {
                 type="password"
                 value={password}
                 onChange={(event) => setPassword(event.currentTarget.value)}
-                placeholder="Minimal satu password yang kamu ingat"
+                placeholder="Password kamu"
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
               />
             </div>
@@ -319,35 +316,35 @@ export default function ProfilePage() {
           </article>
 
           <article className="card section">
-            <div className="section__eyebrow">Catatan kecil</div>
-            <h2 className="section__title">Biar alurnya jelas</h2>
+            <div className="section__eyebrow">Catatan</div>
+            <h2 className="section__title">Biar jelas</h2>
             <ul className="list">
               <li className="list-item">
                 <span className="list-item__bullet" />
                 <div>
-                  <strong>Daftar dulu, cek email.</strong>
-                  Beberapa akun butuh konfirmasi email sebelum bisa dipakai untuk masuk.
+                  <strong>Daftar dulu, lalu cek email.</strong>
+                  Beberapa akun perlu konfirmasi sebelum bisa dipakai.
                 </div>
               </li>
               <li className="list-item">
                 <span className="list-item__bullet" />
                 <div>
                   <strong>Sesi tersimpan di perangkat.</strong>
-                  Jadi kamu tidak perlu login ulang setiap kali membuka aplikasi ini.
+                  Jadi kamu tidak perlu login tiap kali buka app.
                 </div>
               </li>
               <li className="list-item">
                 <span className="list-item__bullet" />
                 <div>
-                  <strong>Mode development ada di debug build.</strong>
-                  Itu cuma untuk testing. Versi biasa akan fokus ke production.
+                  <strong>Mode development hanya buat debug.</strong>
+                  Versi biasa akan fokus ke production.
                 </div>
               </li>
             </ul>
 
             {isDebugBuild ? (
               <div className="section">
-                <p className="muted">Pilih lingkungan auth untuk build debug ini.</p>
+                <p className="muted">Pilih auth untuk build debug ini.</p>
                 <div className="segment">
                   {(["development", "production"] as const).map((environment) => (
                     <button
@@ -403,5 +400,5 @@ function extractErrorMessage(error: unknown) {
     }
   }
 
-  return "Ada masalah saat memproses permintaan akun kamu.";
+  return "Ada masalah saat memproses akunmu.";
 }

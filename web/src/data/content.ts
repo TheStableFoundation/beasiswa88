@@ -21,42 +21,42 @@ export type FaqItem = {
 };
 
 export const quickStats = [
-  { value: "4", label: "jalur beasiswa utama" },
-  { value: "100%", label: "fokus pada persiapan nyata" },
-  { value: "1", label: "ruang kerja yang lebih tenang" },
+  { value: "4", label: "jalur utama" },
+  { value: "1", label: "tempat buat mulai" },
+  { value: "100%", label: "fokus ke persiapan nyata" },
 ];
 
 export const scholarshipTracks: ScholarshipTrack[] = [
   {
     title: "Beasiswa dalam negeri",
     summary:
-      "Cocok kalau kamu ingin fokus pada kampus dan program di Indonesia dengan proses dokumen yang lebih familiar.",
+      "Cocok kalau kamu mau fokus ke kampus dan program di Indonesia.",
     whenToUse:
-      "Mulai dari daftar kampus, syarat utama, lalu susun timeline pendaftaran yang realistis.",
+      "Mulai dari kampus target, syarat inti, lalu deadline.",
     tags: ["S1", "S2", "Indonesia"],
   },
   {
     title: "Beasiswa luar negeri",
     summary:
-      "Pas untuk kamu yang sedang menyiapkan tes bahasa, essay personal, dan strategi memilih negara tujuan.",
+      "Cocok kalau kamu lagi siapin tes bahasa, essay, dan negara tujuan.",
     whenToUse:
-      "Mulai lebih awal supaya ada waktu untuk skor bahasa, surat rekomendasi, dan revisi essay.",
+      "Mulai lebih awal. Skor bahasa dan surat rekomendasi butuh waktu.",
     tags: ["Global", "Essay", "Timeline panjang"],
   },
   {
     title: "Exchange dan short course",
     summary:
-      "Pilihan ringan kalau kamu ingin pengalaman internasional tanpa komitmen studi penuh beberapa tahun.",
+      "Pilihan bagus kalau kamu mau pengalaman luar tanpa komitmen panjang.",
     whenToUse:
-      "Bagus untuk mahasiswa aktif yang butuh target lebih pendek dan lebih fleksibel.",
+      "Pas buat mahasiswa aktif yang butuh target lebih pendek.",
     tags: ["Exchange", "Short course", "Mahasiswa aktif"],
   },
   {
     title: "Pendanaan parsial",
     summary:
-      "Sering jadi opsi paling realistis saat beasiswa penuh belum cocok, tapi kamu tetap ingin jalan maju.",
+      "Masuk akal kalau beasiswa penuh belum ketemu, tapi kamu tetap mau jalan.",
     whenToUse:
-      "Gabungkan dengan tabungan, kerja sampingan, atau dukungan kampus supaya rencana tetap bergerak.",
+      "Bisa digabung dengan tabungan, kerja sampingan, atau bantuan kampus.",
     tags: ["Parsial", "Fleksibel", "Strategi biaya"],
   },
 ];
@@ -65,22 +65,22 @@ export const checklist: ChecklistItem[] = [
   {
     title: "CV yang rapi",
     detail:
-      "Tulis pengalaman yang relevan, hasilnya, dan dampaknya. Jangan berhenti di daftar jabatan saja.",
+      "Tulis pengalaman yang relevan, hasilnya, dan dampaknya. Jangan cuma daftar jabatan.",
   },
   {
     title: "Essay yang jujur",
     detail:
-      "Fokus pada alasan kamu memilih program, perubahan yang ingin kamu buat, dan bukti bahwa kamu serius menjalaninya.",
+      "Jelaskan kenapa kamu pilih program itu dan apa yang memang ingin kamu kerjakan.",
   },
   {
     title: "Surat rekomendasi",
     detail:
-      "Hubungi pemberi rekomendasi lebih awal. Kirim ringkasan tujuanmu supaya mereka bisa menulis dengan lebih kuat.",
+      "Hubungi pemberi rekomendasi lebih awal. Biar mereka punya waktu nulis yang bagus.",
   },
   {
     title: "Dokumen pendukung",
     detail:
-      "Cek transkrip, sertifikat bahasa, paspor, portofolio, format file, dan nama file sebelum hari terakhir.",
+      "Cek transkrip, sertifikat bahasa, paspor, portofolio, dan nama file sebelum mepet.",
   },
 ];
 
@@ -88,45 +88,45 @@ export const features: FeatureItem[] = [
   {
     title: "Peta awal yang ringkas",
     detail:
-      "Mulai dari kategori beasiswa yang paling mungkin dulu. Rasanya jauh lebih ringan daripada mengejar semuanya sekaligus.",
+      "Biar kamu tidak mulai dari semuanya sekaligus.",
   },
   {
-    title: "Checklist yang benar-benar kepakai",
+    title: "Checklist yang kepakai",
     detail:
-      "Dokumen penting ditata dalam bahasa yang sederhana supaya kamu tahu apa yang harus dirapikan lebih dulu.",
+      "Bukan teori panjang. Langsung tahu apa yang perlu dirapikan dulu.",
   },
   {
-    title: "AI privat di aplikasi native",
+    title: "AI privat di app",
     detail:
-      "Versi app membantu brainstorming essay, CV, dan latihan interview dengan model yang berjalan langsung di perangkat.",
+      "Pakai app native saat kamu butuh brainstorming essay, CV, atau latihan interview.",
   },
   {
-    title: "Komunitas yang hidup",
+    title: "Komunitas Beasiswa88",
     detail:
-      "Ikuti update dan posting terbaru melalui Facebook Beasiswa88 untuk info, dorongan, dan pengingat kecil yang berguna.",
+      "Buka Facebook Beasiswa88 kalau kamu butuh update dan dorongan kecil.",
   },
 ];
 
 export const weeklyPlan: ChecklistItem[] = [
   {
-    title: "Hari 1 — pilih target",
+    title: "Hari 1: pilih target",
     detail:
-      "Putuskan satu atau dua jalur beasiswa yang masuk akal, lalu tulis apa yang membuatnya cocok untuk profilmu.",
+      "Pilih satu atau dua jalur yang paling masuk akal buat profilmu.",
   },
   {
-    title: "Hari 2 — kumpulkan bahan",
+    title: "Hari 2: kumpulkan bahan",
     detail:
-      "Siapkan CV lama, transkrip, sertifikat, catatan prestasi, dan draft essay yang pernah kamu tulis.",
+      "Siapkan CV lama, transkrip, sertifikat, dan draft essay yang sudah ada.",
   },
   {
-    title: "Hari 3 — rapikan cerita utama",
+    title: "Hari 3: rapikan cerita utama",
     detail:
-      "Tentukan tiga hal yang ingin kamu tonjolkan: motivasi, pengalaman, dan arah setelah menerima beasiswa.",
+      "Tentukan apa yang mau kamu tonjolkan: motivasi, pengalaman, dan arahmu.",
   },
   {
-    title: "Hari 4 — cek ulang dengan kepala dingin",
+    title: "Hari 4: cek lagi",
     detail:
-      "Baca lagi semua dokumen. Hapus bagian yang terlalu umum, rapikan detail, lalu cek syarat resmi sekali lagi.",
+      "Baca ulang. Hapus bagian yang terlalu umum. Lalu cek syarat resmi sekali lagi.",
   },
 ];
 
@@ -134,21 +134,21 @@ export const faqs: FaqItem[] = [
   {
     question: "Apakah Beasiswa88 menggantikan sumber resmi beasiswa?",
     answer:
-      "Tidak. Beasiswa88 dibuat untuk membantu kamu menyiapkan aplikasi dengan lebih matang. Informasi final seperti deadline, syarat, dan nominal tetap perlu dicek di sumber resmi masing-masing program.",
+      "Tidak. Deadline, syarat, dan nominal tetap harus kamu cek di sumber resmi.",
   },
   {
-    question: "Apakah AI tersedia di web ini?",
+    question: "Apakah AI ada di web ini?",
     answer:
-      "Versi web ini fokus pada panduan, struktur, dan arahan. Asisten AI privat ada di aplikasi native Beasiswa88 agar proses menulis dan latihan terasa lebih personal dan tetap aman di perangkat.",
+      "Belum. Web ini buat arah awal. AI privat ada di app native Beasiswa88.",
   },
   {
-    question: "Siapa yang paling cocok memakai Beasiswa88?",
+    question: "Siapa yang cocok pakai Beasiswa88?",
     answer:
-      "Siswa SMA, mahasiswa, fresh graduate, atau siapa pun yang sedang menata essay, CV, dan strategi pendaftaran beasiswa dengan lebih serius.",
+      "Siswa, mahasiswa, fresh graduate, atau siapa pun yang lagi rapikan persiapan beasiswa.",
   },
   {
-    question: "Apa langkah paling bagus kalau saya bingung mulai dari mana?",
+    question: "Kalau saya bingung mulai dari mana?",
     answer:
-      "Mulai dari satu target beasiswa yang realistis. Setelah itu rapikan CV, kumpulkan dokumen, lalu kerjakan satu draft essay. Jangan mulai dari semua hal sekaligus.",
+      "Mulai dari satu target yang paling mungkin. Lalu rapikan CV, dokumen, dan satu draft essay.",
   },
 ];

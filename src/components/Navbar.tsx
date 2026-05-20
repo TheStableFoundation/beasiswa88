@@ -68,24 +68,41 @@ export default function Navbar() {
     <>
       <header className="topbar">
         <div className="topbar__inner">
-          <div className="brand">
-            <span className="brand__title">Beasiswa88</span>
-            <span className="brand__subtitle">
-              Teman beasiswa untuk pelajar dan mahasiswa Indonesia
+          <div className="brand brand--app">
+            <span className="brand__symbol" aria-hidden="true">
+              <span className="brand__symbol-ring brand__symbol-ring--orange" />
+              <span className="brand__symbol-ring brand__symbol-ring--light" />
+              <span className="brand__symbol-spark" />
             </span>
+
+            <div className="brand__meta">
+              <span className="brand__title">Beasiswa88</span>
+            </div>
           </div>
 
           <div className="topbar__meta">
-            <span className="status-dot" />
-            <span>{loggedIn && user ? user.email : "Mode tamu"}</span>
+            <div className="topbar__status">
+              <span className="status-dot" />
+              <span>{loggedIn && user ? user.email : "Mode tamu"}</span>
+            </div>
+
             <button
               type="button"
-              className="button-quiet"
+              className="button-quiet button-quiet--icon"
               onClick={() =>
                 void openUrl("https://www.facebook.com/beasiswa88")
               }
+              aria-label="Buka Facebook Beasiswa88"
             >
-              Facebook
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="button-quiet__icon"
+              >
+                <circle cx="12" cy="12" r="7" fill="currentColor" />
+              </svg>
+              <span className="button-quiet__label">Facebook</span>
             </button>
           </div>
         </div>

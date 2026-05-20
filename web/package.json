@@ -3,12 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "next dev --port 3032",
-    "build": "next build",
+    "dev": "next dev --webpack --port 3032",
+    "build": "next build --webpack",
     "start": "next start --port 3032",
     "lint": "next lint"
   },
   "dependencies": {
+    "@smbcloud/sdk-auth": "file:vendor/smbcloud-sdk-auth",
     "next": "16.0.10",
     "react": "19.2.3",
     "react-dom": "19.2.3"
