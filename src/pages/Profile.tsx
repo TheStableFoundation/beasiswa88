@@ -4,6 +4,7 @@ import {
   SmbcloudAuthEnvironment,
   useAccount,
 } from "../context/AccountContext";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 
 type SignupResult = {
   message: string;
@@ -33,6 +34,7 @@ export default function ProfilePage() {
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isDebugBuild, setIsDebugBuild] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
     const loadBuildMode = async () => {
@@ -116,19 +118,15 @@ export default function ProfilePage() {
     }
   };
 
-  const handleDelete = async () => {
+  const handleDelete = () => {
     if (!accessToken) {
       return;
     }
+    setShowDeleteConfirm(true);
+  };
 
-    const confirmed = window.confirm(
-      "Hapus akun ini permanen? Ini tidak bisa dibatalkan.",
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
+  const confirmDelete = async () => {
+    setShowDeleteConfirm(false);
     setPending("delete");
     setInfoMessage(null);
     setErrorMessage(null);
@@ -170,6 +168,16 @@ export default function ProfilePage() {
     <section className="page">
       {infoMessage ? <div className="info-banner">{infoMessage}</div> : null}
       {errorMessage ? <div className="error-banner">{errorMessage}</div> : null}
+
+      <ConfirmDialog
+        open={showDeleteConfirm}
+        title="Hapus akun permanen?"
+        message="Ini tidak bisa dibatalkan. Semua data akunmu akan dihapus."
+        confirmLabel="Ya, hapus akun"
+        cancelLabel="Batal"
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setShowDeleteConfirm(false)}
+      />
 
       {loggedIn && user ? (
         <div className="profile-layout">

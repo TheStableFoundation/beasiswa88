@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useSmbAuth } from "@/components/smb-auth-provider";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 type Mode = "signup" | "signin";
 
@@ -25,6 +26,7 @@ export function AccountPanel() {
     deleteAccount,
     updateEnvironment,
   } = useSmbAuth();
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -63,15 +65,8 @@ export function AccountPanel() {
     }
   }
 
-  async function handleDelete() {
-    const confirmed = window.confirm(
-      "Hapus akun ini permanen? Ini tidak bisa dibatalkan.",
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
+  async function confirmDelete() {
+    setShowDeleteConfirm(false);
     try {
       await deleteAccount();
       setTone("success");
@@ -96,77 +91,89 @@ export function AccountPanel() {
 
   if (status === "authenticated" && user) {
     return (
-      <div className="account-grid">
-        <article className="content-card auth-card auth-card--wide">
-          <div className="eyebrow">Akun</div>
-          <h1>{user.email}</h1>
-          <p>Kamu sudah masuk.</p>
+      <>
+        <ConfirmDialog
+          open={showDeleteConfirm}
+          title="Hapus akun permanen?"
+          message="Ini tidak bisa dibatalkan. Semua data kamu akan dihapus."
+          confirmLabel="Ya, hapus akun"
+          cancelLabel="Batal"
+          onConfirm={() => void confirmDelete()}
+          onCancel={() => setShowDeleteConfirm(false)}
+        />
 
-          <div className="account-meta-grid">
-            <div className="account-meta-card">
-              <span className="content-card__eyebrow">Status</span>
-              <strong>Aktif</strong>
-            </div>
-            <div className="account-meta-card">
-              <span className="content-card__eyebrow">Environment</span>
-              <strong>{environmentLabel}</strong>
-            </div>
-          </div>
+        <div className="account-grid">
+          <article className="content-card auth-card auth-card--wide">
+            <div className="eyebrow">Akun</div>
+            <h1>{user.email}</h1>
+            <p>Kamu sudah masuk.</p>
 
-          <div className="hero-actions">
-            <button type="button" className="button" onClick={() => void signOut()} disabled={busy}>
-              {busy ? "Tunggu..." : "Keluar"}
-            </button>
-            <button
-              type="button"
-              className="button button--secondary"
-              onClick={() => void handleDelete()}
-              disabled={busy}
-            >
-              Hapus akun
-            </button>
-          </div>
-        </article>
-
-        {showDebugSettings ? (
-          <article className="content-card auth-card">
-            <div className="eyebrow">Debug</div>
-            <h2>Environment auth</h2>
-            <p>Dipakai sekarang: {environmentLabel}.</p>
-            <div className="account-badge-row">
-              <span className="tag-pill">
-                Override: {environmentOverride ?? "automatic"}
-              </span>
+            <div className="account-meta-grid">
+              <div className="account-meta-card">
+                <span className="content-card__eyebrow">Status</span>
+                <strong>Aktif</strong>
+              </div>
+              <div className="account-meta-card">
+                <span className="content-card__eyebrow">Environment</span>
+                <strong>{environmentLabel}</strong>
+              </div>
             </div>
+
             <div className="hero-actions">
-              <button
-                type="button"
-                className="button button--secondary"
-                onClick={() => updateEnvironment("development")}
-                disabled={busy}
-              >
-                Development
+              <button type="button" className="button" onClick={() => void signOut()} disabled={busy}>
+                {busy ? "Tunggu..." : "Keluar"}
               </button>
               <button
                 type="button"
                 className="button button--secondary"
-                onClick={() => updateEnvironment("production")}
+                onClick={() => setShowDeleteConfirm(true)}
                 disabled={busy}
               >
-                Production
-              </button>
-              <button
-                type="button"
-                className="button button--secondary"
-                onClick={() => updateEnvironment(null)}
-                disabled={busy || !environmentOverride}
-              >
-                Automatic
+                Hapus akun
               </button>
             </div>
           </article>
-        ) : null}
-      </div>
+
+          {showDebugSettings ? (
+            <article className="content-card auth-card">
+              <div className="eyebrow">Debug</div>
+              <h2>Environment auth</h2>
+              <p>Dipakai sekarang: {environmentLabel}.</p>
+              <div className="account-badge-row">
+                <span className="tag-pill">
+                  Override: {environmentOverride ?? "automatic"}
+                </span>
+              </div>
+              <div className="hero-actions">
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  onClick={() => updateEnvironment("development")}
+                  disabled={busy}
+                >
+                  Development
+                </button>
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  onClick={() => updateEnvironment("production")}
+                  disabled={busy}
+                >
+                  Production
+                </button>
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  onClick={() => updateEnvironment(null)}
+                  disabled={busy || !environmentOverride}
+                >
+                  Automatic
+                </button>
+              </div>
+            </article>
+          ) : null}
+        </div>
+      </>
     );
   }
 

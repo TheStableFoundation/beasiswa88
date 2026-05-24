@@ -1381,6 +1381,71 @@ body.platform-ios select {
     }
 }
 
+/* ConfirmDialog */
+
+.dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgba(5, 11, 22, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: dialog-fade-in 140ms ease;
+}
+
+.dialog-panel {
+    position: relative;
+    overflow: hidden;
+    width: min(22rem, 100%);
+    padding: 1.6rem;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(180deg, rgba(17, 29, 56, 0.98), rgba(10, 18, 35, 0.96));
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+    display: grid;
+    gap: 0.5rem;
+    animation: dialog-slide-up 160ms ease;
+}
+
+.dialog-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 248, 255, 0.46), transparent);
+}
+
+.dialog-panel__title {
+    margin: 0.15rem 0 0;
+    font-size: 1.1rem;
+    letter-spacing: -0.03em;
+    color: var(--text);
+}
+
+.dialog-panel__message {
+    margin: 0;
+    color: var(--text-soft);
+    line-height: 1.6;
+    font-size: 0.88rem;
+}
+
+.dialog-panel .row-actions {
+    margin-top: 0.5rem;
+}
+
+@keyframes dialog-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes dialog-slide-up {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

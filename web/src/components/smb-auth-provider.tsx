@@ -369,10 +369,11 @@ export function SmbAuthProvider({ children }: { children: ReactNode }) {
         config.appSecret,
         accessToken,
       );
+
+      clearSession();
     } catch (error) {
       throw new Error(normalizedError(error));
     } finally {
-      clearSession();
       setBusy(false);
     }
   }
