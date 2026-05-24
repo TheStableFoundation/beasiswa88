@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useAccount } from "../context/AccountContext";
@@ -61,8 +61,30 @@ const navItems: NavItem[] = [
   },
 ];
 
+function useKeyboardVisible() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    // When the keyboard opens on iOS, visualViewport.height shrinks
+    // while window.innerHeight stays the same.
+    const threshold = 100;
+    function onResize() {
+      setVisible(window.innerHeight - vv!.height > threshold);
+    }
+
+    vv.addEventListener("resize", onResize);
+    return () => vv.removeEventListener("resize", onResize);
+  }, []);
+
+  return visible;
+}
+
 export default function Navbar() {
   const { loggedIn, user } = useAccount();
+  const keyboardVisible = useKeyboardVisible();
 
   return (
     <>
@@ -108,7 +130,11 @@ export default function Navbar() {
         </div>
       </header>
 
-      <nav className="tabbar" aria-label="Navigasi utama">
+      <nav
+        className="tabbar"
+        aria-label="Navigasi utama"
+        style={keyboardVisible ? { display: "none" } : undefined}
+      >
         <div className="tabbar__inner">
           {navItems.map((item) => (
             <NavLink
