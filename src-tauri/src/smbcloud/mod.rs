@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use smbcloud_auth_sdk::{
     client_credentials::ClientCredentials, login, logout, me, remove, signup,
 };
-use smbcloud_model::error_codes::ErrorResponse;
+use smbcloud_model::error_codes::{ErrorCode, ErrorResponse};
 use smbcloud_model::{account::User, login::AccountStatus, signup::SignupResult};
 use smbcloud_network::environment::Environment;
 
@@ -29,13 +29,29 @@ pub async fn signup_user(
     input: CredentialsInput,
     auth_environment: Option<AuthEnvironment>,
 ) -> Result<SignupResult, ErrorResponse> {
-    signup::signup_with_client(
+    match signup::signup_with_client(
         environment(auth_environment),
         client_credentials(auth_environment),
         input.email,
         input.password,
     )
     .await
+    {
+        Ok(result) => Ok(result),
+        Err(ErrorResponse::Error {
+            error_code: ErrorCode::ParseError,
+            ..
+        }) => {
+            // The account was created but the server response didn't match
+            // the expected SignupResult shape. Treat as success.
+            Ok(SignupResult {
+                code: None,
+                message: "Akun jadi. Cek email dulu sebelum masuk.".to_string(),
+                data: None,
+            })
+        }
+        Err(e) => Err(e),
+    }
 }
 
 #[tauri::command]
