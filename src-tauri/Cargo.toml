@@ -17,9 +17,12 @@ onde = "1.1.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serde_qs = "0.15"
-smbcloud-auth-sdk = { path = "../../smbcloud-cli/crates/smbcloud-auth-sdk" }
-smbcloud-model = { path = "../../smbcloud-cli/crates/smbcloud-model" }
-smbcloud-network = { path = "../../smbcloud-cli/crates/smbcloud-network" }
+smbcloud-auth-sdk = "0.4"
+# smbcloud-auth-sdk = { path = "../../smbcloud-cli/crates/smbcloud-auth-sdk" }
+smbcloud-model = "0.4"
+# smbcloud-model = { path = "../../smbcloud-cli/crates/smbcloud-model" }
+smbcloud-network = "0.4"
+# smbcloud-network = { path = "../../smbcloud-cli/crates/smbcloud-network" }
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 tauri-plugin-store = "2"
