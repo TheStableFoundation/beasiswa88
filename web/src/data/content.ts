@@ -147,6 +147,11 @@ export const faqs: FaqItem[] = [
       "Siswa, mahasiswa, fresh graduate, atau siapa pun yang lagi rapikan persiapan beasiswa.",
   },
   {
+    question: "Siapa di balik Beasiswa88?",
+    answer:
+      "Beasiswa88 adalah program dari The Stable Foundation, asosiasi nirlaba di Swedia.",
+  },
+  {
     question: "Kalau saya bingung mulai dari mana?",
     answer:
       "Mulai dari satu target yang paling mungkin. Lalu rapikan CV, dokumen, dan satu draft essay.",

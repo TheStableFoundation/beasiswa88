@@ -16,6 +16,17 @@ export function SiteFooter() {
             <p className="site-footer__copy">
               Biar persiapan beasiswa terasa lebih tenang.
             </p>
+            <p className="site-footer__copy">
+              Program dari{" "}
+              <a
+                className="inline-link"
+                href="https://thestablefoundation.org/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                The Stable Foundation
+              </a>
+            </p>
           </div>
         </div>
 
