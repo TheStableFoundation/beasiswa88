@@ -6,8 +6,9 @@ use smbcloud_model::error_codes::{ErrorCode, ErrorResponse};
 use smbcloud_model::{account::User, login::AccountStatus, signup::SignupResult};
 use smbcloud_network::environment::Environment;
 
-// Set at build time from .env or the CI secrets. There are no fallbacks in
-// the source, so a build without them cannot sign in.
+// Set at build time: build.rs passes them from the repo's .env, or the
+// environment sets them (the release workflow uses the CI secrets). There are
+// no fallbacks in the source, so a build without them cannot sign in.
 const DEFAULT_DEV_APP_ID: &str = "";
 const DEFAULT_DEV_APP_SECRET: &str = "";
 const DEFAULT_PRODUCTION_APP_ID: &str = "";
