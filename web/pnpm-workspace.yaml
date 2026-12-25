@@ -1,0 +1,5 @@
+# Keeps web/ apart from the desktop app at the root. The flat layout is needed
+# because the standalone upload loses react with pnpm's linked layout.
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - sharp
