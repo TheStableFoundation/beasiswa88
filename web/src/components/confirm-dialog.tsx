@@ -52,10 +52,9 @@ export function ConfirmDialog({
         aria-describedby="dialog-message"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="eyebrow">Konfirmasi</div>
         <h2 id="dialog-title">{title}</h2>
         <p id="dialog-message">{message}</p>
-        <div className="hero-actions">
+        <div className="actions">
           <button
             ref={cancelRef}
             type="button"

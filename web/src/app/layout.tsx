@@ -1,7 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#f5502d" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://beasiswa88.5mb.app"),
@@ -10,37 +15,24 @@ export const metadata: Metadata = {
     template: "%s · Beasiswa88",
   },
   description:
-    "Beasiswa88 bantu kamu pilih jalur beasiswa, rapikan dokumen, dan mulai tanpa panik.",
+    "Rencana 88 hari menuju beasiswamu: deadline dalam WIB, tugas per tahap, dan sumber resmi.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Beasiswa88",
     description:
-      "Pilih jalur beasiswa, rapikan dokumen, lalu lanjut pelan-pelan.",
+      "Rencana 88 hari menuju beasiswamu.",
     url: "https://beasiswa88.5mb.app",
     siteName: "Beasiswa88",
     locale: "id_ID",
     type: "website",
-    images: [
-      {
-        url: "/app-icon.jpg",
-        width: 1024,
-        height: 1024,
-        alt: "Beasiswa88 logo",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Beasiswa88",
     description:
-      "Pilih jalur beasiswa, rapikan dokumen, lalu lanjut pelan-pelan.",
-    images: ["/app-icon.jpg"],
-  },
-  icons: {
-    icon: "/app-icon.jpg",
-    apple: "/app-icon.jpg",
+      "Rencana 88 hari menuju beasiswamu.",
   },
 };
 
@@ -50,13 +42,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" className={jakarta.className}>
       <body>
-        <div className="page-root">
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
-        </div>
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
