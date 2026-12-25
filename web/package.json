@@ -6,7 +6,8 @@
     "dev": "next dev --webpack --port 3032",
     "build": "next build --webpack",
     "start": "next start --port 3032",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test src/lib/*.test.ts"
   },
   "dependencies": {
     "@smbcloud/sdk-auth": "file:vendor/smbcloud-sdk-auth",
