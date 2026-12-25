@@ -36,8 +36,8 @@ export default function PrivacyPolicyPage() {
           body: (
             <>
               Ada pertanyaan? Email ke{" "}
-              <a href="mailto:hello@beasiswa88.5mb.app">
-                hello@beasiswa88.5mb.app
+              <a href="mailto:beasiswa88@smbcloud.email">
+                beasiswa88@smbcloud.email
               </a>
               .
             </>
