@@ -39,8 +39,12 @@ function readSaved(): Partial<Saved> {
   }
 }
 
-function headline(status: PlanStatus | null): string {
-  if (!status) return "Pilih beasiswa untuk melihat hari ke berapa kamu.";
+function headline(status: PlanStatus | null, custom: boolean): string {
+  if (!status) {
+    return custom
+      ? "Isi tanggal deadline untuk melihat hari ke berapa kamu."
+      : "Pilih beasiswa untuk melihat hari ke berapa kamu.";
+  }
   if (status.state === "closed") return "Sudah tutup. Pilih target lain.";
   if (status.daysLeft === 0) return "Terakhir hari ini. Kirim sekarang.";
   if (status.state === "waiting") {
@@ -138,7 +142,7 @@ export function Planner() {
             ) : null}
 
             <div aria-live="polite">
-              <p className="hero__status">{headline(status)}</p>
+              <p className="hero__status">{headline(status, saved.target === CUSTOM)}</p>
               {deadline ? (
                 <p>
                   Tutup {formatDate(deadline)}, {formatTimeWib(deadline)}.
