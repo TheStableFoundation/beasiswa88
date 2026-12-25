@@ -6,10 +6,13 @@ use smbcloud_model::error_codes::{ErrorCode, ErrorResponse};
 use smbcloud_model::{account::User, login::AccountStatus, signup::SignupResult};
 use smbcloud_network::environment::Environment;
 
-const DEFAULT_DEV_APP_ID: &str = "d2495b6c-befe-4cb4-b80a-73c36a39bbd3";
-const DEFAULT_DEV_APP_SECRET: &str = "REMOVED_SMBCLOUD_APP_SECRET";
-const DEFAULT_PRODUCTION_APP_ID: &str = "2c5026f7-401f-47f9-b4cb-39d1c39c1a02";
-const DEFAULT_PRODUCTION_APP_SECRET: &str = "REMOVED_SMBCLOUD_APP_SECRET";
+// Set at build time: build.rs passes them from the repo's .env, or the
+// environment sets them (the release workflow uses the CI secrets). There are
+// no fallbacks in the source, so a build without them cannot sign in.
+const DEFAULT_DEV_APP_ID: &str = "";
+const DEFAULT_DEV_APP_SECRET: &str = "";
+const DEFAULT_PRODUCTION_APP_ID: &str = "";
+const DEFAULT_PRODUCTION_APP_SECRET: &str = "";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CredentialsInput {
