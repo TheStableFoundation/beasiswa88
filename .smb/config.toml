@@ -1,0 +1,14 @@
+name = "beasiswa88"
+description = "Beasiswa88 repo."
+
+[project]
+id = 35
+name = "beasiswa88"
+repository = "beasiswa88"
+runner = 255
+description = "Beasiswa88 monorepo."
+
+[[projects]]
+id = 35
+frontend_app_id = "ed61917f-52bd-4b94-baba-681f83491fb0"
+name = "beasiswa88web"

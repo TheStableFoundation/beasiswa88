@@ -1,0 +1,20 @@
+# Override the C/C++ compiler for macOS host builds.
+#
+# The global shell has CXX set to the Android NDK clang++ (for Android builds).
+# This breaks native crates like `aws-lc-sys` when compiling for the macOS host
+# because the NDK compiler produces Android-targeted objects.
+#
+# Cargo's [env] section sets process-level env vars for *all* targets built by
+# this workspace, but the NDK vars are only needed for Android cross-compilation
+# which Tauri sets up automatically via `tauri android build`.
+
+[env]
+CXX = { value = "/usr/bin/clang++", force = true }
+CC = { value = "/usr/bin/clang", force = true }
+MACOSX_DEPLOYMENT_TARGET = { value = "14.0", force = true }
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-mmacosx-version-min=14.0"]
+
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-mmacosx-version-min=14.0"]
