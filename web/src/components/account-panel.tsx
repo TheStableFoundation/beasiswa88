@@ -12,6 +12,15 @@ function idleMessage(mode: Mode) {
     : "Masuk pakai akun Beasiswa88 kamu.";
 }
 
+/** Configuration errors name environment variables, which mean nothing to a student. */
+function readableError(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  if (!message || message.includes("NEXT_PUBLIC_")) {
+    return "Layanan akun sedang tidak tersedia. Coba lagi nanti.";
+  }
+  return message;
+}
+
 export function AccountPanel() {
   const {
     status,
@@ -61,7 +70,7 @@ export function AccountPanel() {
       setMessage("Kamu sudah masuk.");
     } catch (error) {
       setTone("error");
-      setMessage(error instanceof Error ? error.message : "Permintaan gagal.");
+      setMessage(readableError(error));
     }
   }
 
@@ -73,15 +82,14 @@ export function AccountPanel() {
       setMessage("Akun sudah dihapus.");
     } catch (error) {
       setTone("error");
-      setMessage(error instanceof Error ? error.message : "Permintaan gagal.");
+      setMessage(readableError(error));
     }
   }
 
   if (status === "loading") {
     return (
       <div className="account-grid">
-        <article className="content-card auth-card">
-          <div className="eyebrow">Account</div>
+        <article className="auth-card">
           <h1>Memuat akun...</h1>
           <p>Sedang cek sesi kamu.</p>
         </article>
@@ -103,23 +111,22 @@ export function AccountPanel() {
         />
 
         <div className="account-grid">
-          <article className="content-card auth-card auth-card--wide">
-            <div className="eyebrow">Akun</div>
+          <article className="auth-card">
             <h1>{user.email}</h1>
             <p>Kamu sudah masuk.</p>
 
             <div className="account-meta-grid">
               <div className="account-meta-card">
-                <span className="content-card__eyebrow">Status</span>
+                <span className="auth-label">Status</span>
                 <strong>Aktif</strong>
               </div>
               <div className="account-meta-card">
-                <span className="content-card__eyebrow">Environment</span>
+                <span className="auth-label">Environment</span>
                 <strong>{environmentLabel}</strong>
               </div>
             </div>
 
-            <div className="hero-actions">
+            <div className="actions">
               <button type="button" className="button" onClick={() => void signOut()} disabled={busy}>
                 {busy ? "Tunggu..." : "Keluar"}
               </button>
@@ -135,16 +142,15 @@ export function AccountPanel() {
           </article>
 
           {showDebugSettings ? (
-            <article className="content-card auth-card">
-              <div className="eyebrow">Debug</div>
+            <article className="auth-card">
               <h2>Environment auth</h2>
               <p>Dipakai sekarang: {environmentLabel}.</p>
               <div className="account-badge-row">
-                <span className="tag-pill">
+                <span className="tag">
                   Override: {environmentOverride ?? "automatic"}
                 </span>
               </div>
-              <div className="hero-actions">
+              <div className="actions">
                 <button
                   type="button"
                   className="button button--secondary"
@@ -179,11 +185,8 @@ export function AccountPanel() {
 
   return (
     <div className="account-grid">
-      <article className="content-card auth-card auth-card--wide">
-        <div className="eyebrow">Account</div>
+      <article className="auth-card">
         <h1>{mode === "signup" ? "Buat akun" : "Masuk"}</h1>
-        <p>{mode === "signup" ? "Bikin akun Beasiswa88 dulu." : "Masuk pakai akunmu."}</p>
-
         <div className={`auth-notice auth-notice--${tone}`}>
           {message}
         </div>
@@ -243,34 +246,22 @@ export function AccountPanel() {
         </form>
       </article>
 
-      <article className="content-card auth-card">
-        <div className="eyebrow">Catatan</div>
-        <h2>Biar jelas</h2>
-        <ul className="stack-list">
-          <li>
-            <strong>Cek email setelah daftar</strong>
-            <span>Beberapa akun perlu konfirmasi dulu.</span>
-          </li>
-          <li>
-            <strong>Pakai environment yang benar</strong>
-            <span>Local biasanya development. Public site biasanya production.</span>
-          </li>
-          <li>
-            <strong>Kredensial ini public-client</strong>
-            <span>Gunakan NEXT_PUBLIC_SMBCLOUD_APP_ID_* dan NEXT_PUBLIC_SMBCLOUD_APP_SECRET_*.</span>
-          </li>
-        </ul>
+      <aside className="auth-aside">
+        <p>
+          Setelah daftar, cek emailmu. Akun tidak wajib untuk memakai rencana 88
+          hari.
+        </p>
 
         {showDebugSettings ? (
           <div className="auth-debug-block">
-            <p className="content-card__eyebrow">Debug</p>
+            <p className="auth-label">Debug</p>
             <div className="account-badge-row">
-              <span className="tag-pill">Sekarang: {environmentLabel}</span>
-              <span className="tag-pill">
+              <span className="tag">Sekarang: {environmentLabel}</span>
+              <span className="tag">
                 Override: {environmentOverride ?? "automatic"}
               </span>
             </div>
-            <div className="hero-actions">
+            <div className="actions">
               <button
                 type="button"
                 className="button button--secondary"
@@ -298,7 +289,7 @@ export function AccountPanel() {
             </div>
           </div>
         ) : null}
-      </article>
+      </aside>
     </div>
   );
 }

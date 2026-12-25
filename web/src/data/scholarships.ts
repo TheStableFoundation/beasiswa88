@@ -15,8 +15,8 @@ export type Scholarship = {
 export const scholarships: Scholarship[] = [
   {
     id: "si",
-    name: "Swedish Institute untuk Global Professionals",
-    forWhom: "S2 di Swedia. Butuh minimal 3.000 jam pengalaman kerja.",
+    name: "Swedish Institute (Swedia)",
+    forWhom: "Global Professionals, S2 di Swedia. Butuh minimal 3.000 jam pengalaman kerja.",
     deadline: "2027-02-24T14:59:00+01:00",
     deadlineNote: "Portal beasiswa buka 8 sampai 24 Februari 2027.",
     warning:
